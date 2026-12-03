@@ -33,7 +33,8 @@ export default function Edit({ attributes, setAttributes }) {
 			<InspectorControls>
 				<PanelBody title="Autoplay Controls">
 					<ToggleControl
-						label="Enable Autoplay"
+						label="Autoplay"
+						help="Visitors can always play or pause with the button. Reduced-motion users always start paused."
 						checked={autoplay}
 						onChange={(ap) => setAttributes({ autoplay: ap })}
 					/>
