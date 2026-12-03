@@ -203,7 +203,8 @@
 			.customer-journey-tab__marker {
 				&::before {
 					top: unset;
-					bottom: 0;
+					height: calc(100% - var(--marker-lg));
+					bottom: calc(50%);
 				}
 			}
 		}
