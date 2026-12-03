@@ -26,7 +26,8 @@ return array(
 				'padding' => true,
 				'blockGap' => true
 			),
-			'html' => false
+			'html' => false,
+			'interactivity' => true
 		),
 		'allowedBlocks' => array(
 			'seon/customer-journey-stage'
