@@ -1,10 +1,10 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
-	'seon-customer-journey' => array(
+	'customer-journey' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
-		'name' => 'seon/seon-customer-journey',
+		'name' => 'seon/customer-journey',
 		'version' => '0.1.0',
 		'title' => 'Customer Journey',
 		'category' => 'widgets',
@@ -14,13 +14,83 @@ return array(
 			
 		),
 		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'background' => true,
+				'text' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'blockGap' => true
+			),
 			'html' => false
 		),
-		'textdomain' => 'seon-customer-journey',
+		'allowedBlocks' => array(
+			'seon/customer-journey-stage'
+		),
+		'attributes' => array(
+			'heading' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'headingLevel' => array(
+				'type' => 'number',
+				'default' => '2',
+				'enum' => array(
+					2,
+					3,
+					4
+				)
+			),
+			'intro' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'default',
+				'label' => 'Default',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'inverse',
+				'label' => 'Inverse'
+			)
+		),
+		'textdomain' => 'seon',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
 		'viewScript' => 'file:./view.js'
+	),
+	'customer-journey-stage' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'seon/customer-journey-stage',
+		'title' => 'Customer Journey Stage',
+		'parent' => array(
+			'seon/customer-journey'
+		),
+		'textdomain' => 'seon',
+		'attributes' => array(
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'description' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js'
 	)
 );
