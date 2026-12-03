@@ -1,24 +1,16 @@
-function initCustomerJourneyBlock(el) {
-	if (el.dataset.initialized) return;
-	el.dataset.initialized = 'true';
+import { store, getContext } from '@wordpress/interactivity';
 
-	const tabs = el.querySelectorAll('.customer-journey__stages > li');
-
-	const setActive = (activeTab) => {
-		tabs.forEach((t) => {
-			const isActive = t === activeTab;
-			t.classList.toggle('is-active', isActive);
-			t.querySelector('.customer-journey-tab__toggle')
-				.setAttribute('aria-expanded', String(isActive));
-		});
-	};
-
-	tabs.forEach((tab) => {
-		tab.querySelector('.customer-journey-tab__toggle')
-			.addEventListener('click', () => setActive(tab));
-	});
-}
-
-document
-	.querySelectorAll('.wp-block-seon-customer-journey')
-	.forEach(initCustomerJourneyBlock);
+const { state } = store('seon/customer-journey', {
+	state: {
+		get isActive() {
+			const context = getContext();
+			return context.index === context.activeStage;
+		}
+	},
+	actions: {
+		select() {
+			const context = getContext();
+			context.activeStage = context.index;
+		}
+	}
+})

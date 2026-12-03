@@ -18,7 +18,8 @@
 			"padding": true,
 			"blockGap": true
 		},
-		"html": false
+		"html": false,
+		"interactivity": true
 	},
 	"allowedBlocks": [
 		"seon/customer-journey-stage"

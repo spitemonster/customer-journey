@@ -24,24 +24,44 @@
 	$heading_level = max(2, min(4, absint($heading_level))); // clamp heading level
 
 	$autoplay = $attributes['autoplay'];
-	$autoplay_interval = $attributes['autoplay_interval'] ?? 3;
+	$autoplay_interval = $attributes['autoplayInterval'] ?: 3;
 
 	$intro = $attributes["intro"] ?? "";
 
 	// ensure aria references do not interfere among repeated instances of the customer journey block
 	$inst_id = wp_unique_id('customer-journey-');
 	$heading_id = $inst_id . '_heading';
+
+	// set up block wrapper attributes
+	$wrapper_attributes = [
+		'class' => 'customer-journey',
+		'data-wp-interactive' => 'seon/customer-journey',
+	];
+
+	// only add labelled by if there is a heading
+	if (!empty($heading)) {
+		$wrapper_attributes['aria-labelledby'] = $heading_id;
+	}
+
+	// setup interactivity context
+	$interactivity_context = [
+			'activeStage' => 0,
+			'totalStage' => (int)count($filtered_stages),
+			'autoplay' => (bool)$autoplay,
+			'interval' => (float)max(1, $autoplay_interval)
+	];
+
+	wp_interactivity_state('seon/customer-journey', [
+		'isActive' => function() {
+			$context = wp_interactivity_get_context();
+			return $context['index'] === $context['activeStage'];
+		}
+	])
 ?>
 
 <section 
-	<?php echo get_block_wrapper_attributes(
-		[
-			'data-wp-interactive' => 'seon/customer-journey',
-			'aria-labelledby' =>  esc_attr($heading_id) ?? '',
-			'data-autoplay' => $autoplay ? true : false,
-			'data-autoplay-interval' => $autoplay_interval,
-		]
-	); ?>
+	<?= get_block_wrapper_attributes($wrapper_attributes); ?>
+	<?= wp_interactivity_data_wp_context($interactivity_context) ?>
 	>
 
 	<div class="customer-journey__header">
@@ -94,13 +114,21 @@
 				}
 
 				?>
-				<li class="customer-journey-tab <?= $idx === 0 ? 'is-active' : '' ?>">
+				<li 
+					class="customer-journey-tab"
+					<?php echo wp_interactivity_data_wp_context(
+						['index' => $idx ]
+					); ?>
+					data-wp-class--is-active="state.isActive"
+					>
 					<button 
 						type="button"
 						id="<?= esc_attr($stage_id . '-toggle') ?>"
-						aria-expanded="<?= $idx === 0 ? 'true' : 'false' ?>"
+						class="customer-journey-tab__toggle"
 						aria-controls="<?= esc_attr($stage_id . '-content') ?>"
-						class="customer-journey-tab__toggle">
+						data-wp-on--click="actions.select"
+						data-wp-bind--aria-expanded="state.isActive"
+						>
 							<span class="customer-journey-tab__marker">
 								<?= esc_html($idx + 1) ?>
 							</span>
