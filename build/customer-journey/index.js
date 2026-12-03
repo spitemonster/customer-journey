@@ -28,7 +28,9 @@ function Edit({
   const {
     heading,
     headingLevel,
-    intro
+    intro,
+    autoplay,
+    autoplayInterval
   } = attributes;
   const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)({
     className: 'customer-journey'
@@ -41,8 +43,24 @@ function Edit({
   });
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InspectorControls, {
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
-        title: "Stepper Controls"
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.PanelBody, {
+        title: "Autoplay Controls",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.ToggleControl, {
+          label: "Enable Autoplay",
+          checked: autoplay,
+          onChange: ap => setAttributes({
+            autoplay: ap
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_2__.RangeControl, {
+          label: "Autoplay Interval",
+          min: 1,
+          max: 10,
+          step: 0.5,
+          value: autoplayInterval,
+          onChange: interval => setAttributes({
+            autoplayInterval: interval
+          })
+        })]
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.BlockControls, {
       group: "block",
@@ -58,7 +76,7 @@ function Edit({
       ...blockProps,
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
         tagName: `h${headingLevel}`,
-        className: "journey__heading",
+        className: "customer-journey__heading",
         value: heading,
         onChange: value => setAttributes({
           heading: value
@@ -67,7 +85,7 @@ function Edit({
         allowedFormats: ['core/bold', 'core/italic']
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.RichText, {
         tagName: "p",
-        className: "journey__intro",
+        className: "customer-journey__intro",
         value: intro,
         onChange: value => setAttributes({
           intro: value
@@ -101,16 +119,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-/**
- * Every block starts by registering a new block type definition.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
- */
-
 (0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_4__.name, {
-  /**
-   * @see ./edit.jsx
-   */
   edit: _edit__WEBPACK_IMPORTED_MODULE_3__["default"],
   save: () => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.InnerBlocks.Content, {})
 });
@@ -185,7 +194,7 @@ module.exports = window["wp"]["i18n"];
   \*****************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"seon/customer-journey","version":"0.1.0","title":"Customer Journey","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"align":["wide","full"],"color":{"background":true,"text":true},"spacing":{"padding":true,"blockGap":true},"html":false},"allowedBlocks":["seon/customer-journey-stage"],"attributes":{"heading":{"type":"string","default":""},"headingLevel":{"type":"number","default":"2","enum":[2,3,4]},"intro":{"type":"string","default":""}},"styles":[{"name":"default","label":"Default","isDefault":true},{"name":"inverse","label":"Inverse"}],"textdomain":"seon","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"seon/customer-journey","version":"0.1.0","title":"Customer Journey","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"align":["wide","full"],"color":{"background":true,"text":true},"spacing":{"padding":true,"blockGap":true},"html":false},"allowedBlocks":["seon/customer-journey-stage"],"attributes":{"heading":{"type":"string","default":""},"headingLevel":{"type":"number","default":2,"enum":[2,3,4]},"intro":{"type":"string","default":""},"autoplay":{"type":"boolean","default":true},"autoplayInterval":{"type":"number","default":5}},"styles":[{"name":"default","label":"Default","isDefault":true},{"name":"inverse","label":"Inverse"}],"textdomain":"seon","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScriptModule":"file:./view.js"}');
 
 /***/ }
 

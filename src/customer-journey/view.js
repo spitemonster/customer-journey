@@ -1,19 +1,24 @@
-console.log('customer journey view script')
-
 function initCustomerJourneyBlock(el) {
-    console.log('test');
-    if (el.dataset.initialized) return;
-    el.dataset.initialized = "true";
+	if (el.dataset.initialized) return;
+	el.dataset.initialized = 'true';
 
-    const tabs = el.querySelectorAll('[role="tab"]')
+	const tabs = el.querySelectorAll('.customer-journey__stages > li');
 
-    const idx = 0;
+	const setActive = (activeTab) => {
+		tabs.forEach((t) => {
+			const isActive = t === activeTab;
+			t.classList.toggle('is-active', isActive);
+			t.querySelector('.customer-journey-tab__toggle')
+				.setAttribute('aria-expanded', String(isActive));
+		});
+	};
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', (e) => {
-            tab.setAttribute('aria-selected', true);
-        })
-    })
+	tabs.forEach((tab) => {
+		tab.querySelector('.customer-journey-tab__toggle')
+			.addEventListener('click', () => setActive(tab));
+	});
 }
 
-document.querySelectorAll('.wp-block-seon-customer-journey').forEach(initCustomerJourneyBlock);
+document
+	.querySelectorAll('.wp-block-seon-customer-journey')
+	.forEach(initCustomerJourneyBlock);

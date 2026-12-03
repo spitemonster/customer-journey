@@ -15,6 +15,23 @@
     "description": {
       "type": "string",
       "default": ""
+    },
+    "mediaId": {
+      "type": "number",
+      "default": 0
+    },
+    "mediaType": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "image",
+        "video"
+      ]
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
     }
   },
   "supports": {

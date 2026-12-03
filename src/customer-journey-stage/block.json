@@ -6,8 +6,11 @@
 	"parent": [ "seon/customer-journey" ],
 	"textdomain": "seon",
 	"attributes": {
-		"label":       { "type": "string", "default": "" },
-		"description": { "type": "string", "default": "" }
+		"label": { "type": "string", "default": "" },
+		"description": { "type": "string", "default": "" },
+		"mediaId": { "type": "number", "default": 0 },
+		"mediaType": { "type": "string", "default": "", "enum": [ "", "image", "video" ] },
+		"mediaUrl": { "type": "string", "default": "" }
 	},
 	"supports": { "html": false, "reusable": false },
 	"editorScript": "file:./index.js"
