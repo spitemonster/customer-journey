@@ -34,12 +34,14 @@
 ?>
 
 <section 
-	<?php echo get_block_wrapper_attributes(); ?> 
-	<?php if (!empty($heading)): ?>
-		aria-labelledby="<?= esc_attr($heading_id) ?>"
-	<?php endif; ?>
-	data-autoplay="<?= $autoplay ? true : false ?>"
-	data-autoplay-interval="<?= $autoplay_interval ?>"
+	<?php echo get_block_wrapper_attributes(
+		[
+			'data-wp-interactive' => 'seon/customer-journey',
+			'aria-labelledby' =>  esc_attr($heading_id) ?? '',
+			'data-autoplay' => $autoplay ? true : false,
+			'data-autoplay-interval' => $autoplay_interval,
+		]
+	); ?>
 	>
 
 	<div class="customer-journey__header">
