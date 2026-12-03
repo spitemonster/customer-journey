@@ -46,9 +46,13 @@
 	// setup interactivity context
 	$interactivity_context = [
 			'activeStage' => 0,
-			'totalStage' => (int)count($filtered_stages),
+			'totalStages' => (int)count($filtered_stages),
 			'autoplay' => (bool)$autoplay,
-			'interval' => (float)max(1, $autoplay_interval)
+			'interval' => (float)max(1, $autoplay_interval),
+			'paused' => false,
+			'hover' => false,
+			'focus' => false,
+			'reducedMotion' => false
 	];
 
 	wp_interactivity_state('seon/customer-journey', [
@@ -142,7 +146,10 @@
 							<?php echo wp_kses_post($description); ?>
 						</div>
 						<?php if (!empty($media_html)): ?>
-							<div class="customer-journey-tab__media">
+							<div 
+								class="customer-journey-tab__media"
+								data-wp-watch="callbacks.syncVideo"
+								>
 								<?= $media_html; ?>
 							</div>
 						<?php endif; ?>
