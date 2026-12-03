@@ -25,6 +25,8 @@
 	--cj-cols-pad-top: var(--cj-pad-y);
 	--cj-cols-pad-bottom: var(--cj-pad-y);
 
+	color: var(--cj-title);
+
 	padding: var(--wp--preset--spacing--container-y-padding) var(--wp--preset--spacing--container-x-padding);
 	
 	.customer-journey {
@@ -47,11 +49,108 @@
 			max-width: 880px;
 			margin-inline: auto;
 		}
+
+		&__stages {
+			display: grid;
+			grid-template-columns: 2fr 3fr;
+			max-width: var(--wp--style--global--wide-size, 1280px);
+			margin-inline: auto;
+
+			ol {
+				list-style: none;
+			}
+		}
+	}
+
+	.customer-journey-tab {
+		--marker-sm: 16px;
+		--marker-lg: 48px;
+		--cj-marker: var(--marker-sm);
+
+		position: relative;
+
+		&::before {
+			content: "";
+			display: block;
+			height: 100%;
+			width: 1px;
+
+			position: absolute;
+			top: 0;
+			left: calc(var(--marker-lg) / 2);
+
+			background: var(--cj-dot-border);
+		}
+
+		&__label {
+			display: grid;
+			width: 100%;
+			place-items: center;
+			grid-template-columns: var(--marker-lg) auto;
+
+			background: none;
+			border: none;
+			padding: 0;
+			margin: 0;
+			font-size: var(--wp--preset--font-size--large);
+			font-weight: 600;
+			color: currentColor;
+
+			text-align: left;
+			
+			cursor: pointer;
+			padding-block: 25px;
+
+			span {
+				width: 100%;
+			}
+		}
+
+		&__marker {
+			display: block;
+			height: var(--cj-marker);
+			max-width: var(--cj-marker);
+
+			position: relative;
+			top: calc(var(--cj-marker) / 4);
+
+			place-items: center;
+			
+			background: var(--wp--preset--color--background-inverse);
+			background: var(--cj-band-bg);
+			border: 1px solid var(--cj-dot-border);
+			border-radius: 50%;
+
+			z-index: 1;
+		}
+
+		&__description {
+			display: none;
+		}
+
+		&.is-active {
+			--cj-marker: var(--marker-lg);
+		}
+
+		&:first-child {
+			&::before {
+				top: 50%;
+			}
+		}
+
+		&:last-child {
+			&::before {
+				top: unset;
+				bottom: 50%;
+			}
+		}
 	}
 
 	&.is-style-inverse {
-		--cj-title: white;
-		--cj-subtitle: white;
+		--cj-title: var(--wp--preset--color--inverse-primary, white);
+		--cj-subtitle: hsla(0,0%,100%,.7);
+		--cj-dot-border: #94adff;
+		--cj-band-bg: var(--wp--preset--color--background-inverse);
 		background: var(--wp--preset--color--background-inverse);
 	}
 }
