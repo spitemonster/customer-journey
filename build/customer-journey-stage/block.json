@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "seon/customer-journey-stage",
+  "title": "Customer Journey Stage",
+  "parent": [
+    "seon/customer-journey"
+  ],
+  "textdomain": "seon",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js"
+}

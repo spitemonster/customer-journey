@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "seon/customer-journey",
+	"version": "0.1.0",
+	"title": "Customer Journey",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Example block scaffolded with Create Block tool.",
+	"example": {},
+	"supports": {
+		"align": ["wide", "full"],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"padding": true,
+			"blockGap": true
+		},
+		"html": false
+	},
+	"allowedBlocks": [
+		"seon/customer-journey-stage"
+	],
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"headingLevel": { "type": "number", "default":"2", "enum": [ 2, 3, 4] },
+		"intro":   { "type": "string", "default": "" }
+	},
+	"styles": [
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "inverse",
+			"label": "Inverse"
+		}
+	],
+	"textdomain": "seon",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

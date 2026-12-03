@@ -1,1 +1,0 @@
-console.log("Hello World! (from seon-seon-customer-journey block)");
