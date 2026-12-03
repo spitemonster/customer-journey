@@ -1,28 +1,117 @@
-import { __ } from '@wordpress/i18n';
-import { useBlockProps, RichText } from '@wordpress/block-editor';
+import { __ } from '@wordpress/i18n'
+import {
+	useBlockProps,
+	RichText,
+	InspectorControls,
+	BlockControls,
+	MediaUpload,
+	MediaUploadCheck,
+	MediaReplaceFlow,
+} from '@wordpress/block-editor'
+import { PanelBody, Button, ToolbarButton } from '@wordpress/components'
 
-export default function Edit( { attributes, setAttributes } ) {
-	const { label, description } = attributes;
+const ALLOWED_MEDIA_TYPES = ['image', 'video']
+
+export default function Edit({ attributes, setAttributes }) {
+	const { label, description, mediaId, mediaType, mediaUrl } = attributes
+
+	const onSelectMedia = (media) =>
+		setAttributes({
+			mediaId: media.id,
+			mediaType: media.type,
+			mediaUrl: media.url,
+		})
+
+	const onRemoveMedia = () =>
+		setAttributes({ mediaId: 0, mediaType: '', mediaUrl: '' })
 
 	return (
-		<div { ...useBlockProps( { className: 'journey-stage' } ) }>
-			<RichText
-				tagName="div"
-				className="journey-stage__label"
-				value={ label }
-				onChange={ ( value ) => setAttributes( { label: value } ) }
-				placeholder={ __( 'Stage label', 'seon' ) }
-				allowedFormats={ [] }
-				disableLineBreaks
-			/>
-			<RichText
-				tagName="p"
-				className="journey-stage__description"
-				value={ description }
-				onChange={ ( value ) => setAttributes( { description: value } ) }
-				placeholder={ __( 'Describe this stage…', 'seon' ) }
-				allowedFormats={ [ 'core/bold', 'core/italic', 'core/link' ] }
-			/>
-		</div>
-	);
+		<>
+			<BlockControls group="other">
+				<MediaUploadCheck>
+					{mediaId > 0 ? (
+						<MediaReplaceFlow
+							mediaId={mediaId}
+							mediaURL={mediaUrl}
+							allowedTypes={ALLOWED_MEDIA_TYPES}
+							accept="image/*,video/*"
+							onSelect={onSelectMedia}
+							onReset={onRemoveMedia}
+							name={__('Replace Media', 'seon')}
+						/>
+					) : (
+						<MediaUpload
+							onSelect={onSelectMedia}
+							allowedTypes={ALLOWED_MEDIA_TYPES}
+							render={({ open }) => (
+								<ToolbarButton onClick={open}>
+									{__('Add Media', 'seon')}
+								</ToolbarButton>
+							)}
+						/>
+					)}
+				</MediaUploadCheck>
+			</BlockControls>
+			<InspectorControls>
+				<PanelBody title={__('Media', 'seon')}>
+					{mediaUrl && mediaType === 'video' && (
+						<video
+							src={mediaUrl}
+							muted
+							loop
+							autoPlay
+							playsInline
+							style={{ width: '100%' }}
+						/>
+					)}
+					{mediaUrl && mediaType === 'image' && (
+						<img src={mediaUrl} alt="" style={{ width: '100%' }} />
+					)}
+					<MediaUploadCheck>
+						<MediaUpload
+							onSelect={onSelectMedia}
+							allowedTypes={ALLOWED_MEDIA_TYPES}
+							value={mediaId}
+							render={({ open }) => (
+								<Button variant="secondary" onClick={open}>
+									{mediaId
+										? __('Replace Media', 'seon')
+										: __('Select Media', 'seon')}
+								</Button>
+							)}
+						/>
+					</MediaUploadCheck>
+					{mediaId > 0 && (
+						<Button
+							variant="link"
+							isDestructive
+							onClick={onRemoveMedia}
+						>
+							{__('Remove Media', 'seon')}
+						</Button>
+					)}
+				</PanelBody>
+			</InspectorControls>
+
+			<div {...useBlockProps({ className: 'customer-journey-tab' })}>
+				<RichText
+					tagName="div"
+					className="customer-journey__label"
+					value={label}
+					onChange={(value) => setAttributes({ label: value })}
+					placeholder={__('Stage label', 'seon')}
+					allowedFormats={[]}
+					disableLineBreaks
+				/>
+				<RichText
+					tagName="p"
+					className="customer-journey-tab__description"
+					value={description}
+					onChange={(value) => setAttributes({ description: value })}
+					placeholder={__('Describe this stage…', 'seon')}
+					allowedFormats={['core/bold', 'core/italic', 'core/link']}
+				/>
+			</div>
+		</>
+	)
 }

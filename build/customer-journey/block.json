@@ -33,7 +33,7 @@
     },
     "headingLevel": {
       "type": "number",
-      "default": "2",
+      "default": 2,
       "enum": [
         2,
         3,
@@ -43,6 +43,14 @@
     "intro": {
       "type": "string",
       "default": ""
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": true
+    },
+    "autoplayInterval": {
+      "type": "number",
+      "default": 5
     }
   },
   "styles": [
@@ -61,5 +69,5 @@
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
   "render": "file:./render.php",
-  "viewScript": "file:./view.js"
+  "viewScriptModule": "file:./view.js"
 }

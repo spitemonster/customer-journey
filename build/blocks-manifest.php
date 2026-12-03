@@ -38,7 +38,7 @@ return array(
 			),
 			'headingLevel' => array(
 				'type' => 'number',
-				'default' => '2',
+				'default' => 2,
 				'enum' => array(
 					2,
 					3,
@@ -48,6 +48,14 @@ return array(
 			'intro' => array(
 				'type' => 'string',
 				'default' => ''
+			),
+			'autoplay' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'autoplayInterval' => array(
+				'type' => 'number',
+				'default' => 5
 			)
 		),
 		'styles' => array(
@@ -66,7 +74,7 @@ return array(
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php',
-		'viewScript' => 'file:./view.js'
+		'viewScriptModule' => 'file:./view.js'
 	),
 	'customer-journey-stage' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -83,6 +91,23 @@ return array(
 				'default' => ''
 			),
 			'description' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'mediaId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'mediaType' => array(
+				'type' => 'string',
+				'default' => '',
+				'enum' => array(
+					'',
+					'image',
+					'video'
+				)
+			),
+			'mediaUrl' => array(
 				'type' => 'string',
 				'default' => ''
 			)

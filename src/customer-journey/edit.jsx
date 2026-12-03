@@ -1,67 +1,80 @@
-import { __ } from '@wordpress/i18n';
-import { 
-	useBlockProps, 
-	useInnerBlocksProps, 
-	RichText, 
-	InspectorControls, 
-	BlockControls, 
-	HeadingLevelDropdown 
-} from '@wordpress/block-editor';
-
+import { __ } from '@wordpress/i18n'
 import {
-	SelectControl,
-	PanelBody,
-} from '@wordpress/components'
+	useBlockProps,
+	useInnerBlocksProps,
+	RichText,
+	InspectorControls,
+	BlockControls,
+	HeadingLevelDropdown,
+} from '@wordpress/block-editor'
+
+import { ToggleControl, RangeControl, PanelBody } from '@wordpress/components'
 
 const TEMPLATE = [
-	[ 'seon/customer-journey-stage' ],
-	[ 'seon/customer-journey-stage' ],
-	[ 'seon/customer-journey-stage' ],
-];
+	['seon/customer-journey-stage'],
+	['seon/customer-journey-stage'],
+	['seon/customer-journey-stage'],
+]
 
-export default function Edit( { attributes, setAttributes } ) {
-	const { heading, headingLevel, intro, } = attributes;
-	const blockProps = useBlockProps(
-		{
-			className: 'customer-journey'
-		}
-	);
+export default function Edit({ attributes, setAttributes }) {
+	const { heading, headingLevel, intro, autoplay, autoplayInterval } =
+		attributes
+
+	const blockProps = useBlockProps({
+		className: 'customer-journey',
+	})
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'customer-journey__stages' },
 		{ template: TEMPLATE, orientation: 'vertical' }
-	);
+	)
 
-	return <>
-		<InspectorControls>
-			<PanelBody title="Stepper Controls">
-					
-			</PanelBody>
-		</InspectorControls>
-		<BlockControls group="block">
-			<HeadingLevelDropdown
-					label={__('Select Heading Level', 'seon')}
-						value={ headingLevel }
-						options={ [ 2, 3, 4 ] }
-						onChange={ ( level ) => setAttributes( { headingLevel: level } ) }
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody title="Autoplay Controls">
+					<ToggleControl
+						label="Enable Autoplay"
+						checked={autoplay}
+						onChange={(ap) => setAttributes({ autoplay: ap })}
 					/>
-		</BlockControls>
-		<section { ...blockProps }>
-			<RichText
-				tagName={ `h${headingLevel}` }
-				className="journey__heading"
-				value={ heading }
-				onChange={(value) => setAttributes({heading: value})}
-				placeholder={ __( 'Section Heading', 'seon' ) }
-				allowedFormats={ [ 'core/bold', 'core/italic' ] }
-			/>
-			<RichText
-				tagName="p"
-				className="journey__intro"
-				value={ intro }
-				onChange={ ( value ) => setAttributes( { intro: value } ) }
-				placeholder={ __( 'Section Intro', 'seon' ) }
-			/>
-			<div { ...innerBlocksProps } />
-		</section>
-	</>
+					<RangeControl
+						label="Autoplay Interval"
+						min={1}
+						max={10}
+						step={0.5}
+						value={autoplayInterval}
+						onChange={(interval) =>
+							setAttributes({ autoplayInterval: interval })
+						}
+					/>
+				</PanelBody>
+			</InspectorControls>
+			<BlockControls group="block">
+				<HeadingLevelDropdown
+					label={__('Select Heading Level', 'seon')}
+					value={headingLevel}
+					options={[2, 3, 4]}
+					onChange={(level) => setAttributes({ headingLevel: level })}
+				/>
+			</BlockControls>
+			<section {...blockProps}>
+				<RichText
+					tagName={`h${headingLevel}`}
+					className="customer-journey__heading"
+					value={heading}
+					onChange={(value) => setAttributes({ heading: value })}
+					placeholder={__('Section Heading', 'seon')}
+					allowedFormats={['core/bold', 'core/italic']}
+				/>
+				<RichText
+					tagName="p"
+					className="customer-journey__intro"
+					value={intro}
+					onChange={(value) => setAttributes({ intro: value })}
+					placeholder={__('Section Intro', 'seon')}
+				/>
+				<div {...innerBlocksProps} />
+			</section>
+		</>
+	)
 }
