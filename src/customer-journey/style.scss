@@ -2,7 +2,7 @@
 	  interpolate-size: allow-keywords;
 }
 
-.wp-block-seon-customer-journey {
+.customer-journey {
 	--cj-accent: var(--wp--preset--color--action);
 	--cj-band-bg: var(--wp--preset--color--background-primary);
 	--cj-stage-bg: #eef4f5;
@@ -34,8 +34,7 @@
 
 	padding: var(--wp--preset--spacing--container-y-padding) var(--wp--preset--spacing--container-x-padding);
 	
-	.customer-journey {
-		&__header > * {
+	&__header > * {
 			margin: 0;
 		}
 
@@ -64,7 +63,6 @@
 			list-style: none;
 			padding: 0;
 		}
-	}
 
 	.customer-journey-tab {
 		--marker-sm: 16px;
