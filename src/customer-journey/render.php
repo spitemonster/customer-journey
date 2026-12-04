@@ -124,7 +124,7 @@
 					if (strpos($media_type, 'image/') === 0) {
 						$media_type = 'image';
 						$media_html = wp_get_attachment_image($media_id, 'large', false, [
-							'class' => 'customer-journey__media customer-journey__image',
+							'class' => 'customer-journey__image',
 							'loading' => 0 === $idx ? 'eager' : 'lazy',
 						]);
 					} elseif (strpos($media_type, 'video/') === 0) {
@@ -133,7 +133,14 @@
 							$media_type = 'video';
 							$has_video = true;
 							$media_html = sprintf(
-								'<video class="customer-journey__media customer-journey__video" src="%s" muted loop playsinline preload="metadata"></video>',
+								'<video 
+									class="customer-journey__video" 
+									src="%s" 
+									muted 
+									loop 
+									playsinline 
+									preload="metadata"
+									></video>',
 								esc_url($src)
 							);
 						}
@@ -177,7 +184,9 @@
 							<?php echo wp_kses_post($description); ?>
 						</figcaption>
 						<?php if (!empty($media_html)): ?>
-							<?= $media_html; ?>
+							<div class="customer-journey-tab__media" data-wp-watch="callbacks.syncVideo">
+								<?= $media_html; ?>
+							</div>
 						<?php endif; ?>
 					</figure>
 				</li>

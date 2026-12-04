@@ -56,7 +56,7 @@ const { state } = store('seon/customer-journey', {
 			const context = getContext()
 			context.activeStage = context.index
 			context.hoveredStage = null
-			if (!context.reducedMotion) context.paused = true
+			if (context.reducedMotion) context.paused = true
 		},
 		hover(event) {
 			if (event.pointerType !== 'mouse') return
