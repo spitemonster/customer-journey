@@ -15,7 +15,8 @@
     ],
     "color": {
       "background": true,
-      "text": true
+      "text": true,
+      "heading": true
     },
     "spacing": {
       "padding": true,
