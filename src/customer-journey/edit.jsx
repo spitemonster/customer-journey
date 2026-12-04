@@ -59,21 +59,23 @@ export default function Edit({ attributes, setAttributes }) {
 				/>
 			</BlockControls>
 			<section {...blockProps}>
-				<RichText
-					tagName={`h${headingLevel}`}
-					className="customer-journey__heading"
-					value={heading}
-					onChange={(value) => setAttributes({ heading: value })}
-					placeholder={__('Section Heading', 'seon')}
-					allowedFormats={['core/bold', 'core/italic']}
-				/>
-				<RichText
-					tagName="p"
-					className="customer-journey__intro"
-					value={intro}
-					onChange={(value) => setAttributes({ intro: value })}
-					placeholder={__('Section Intro', 'seon')}
-				/>
+				<div className="customer-journey__header">
+					<RichText
+						tagName={`h${headingLevel}`}
+						className="customer-journey__heading"
+						value={heading}
+						onChange={(value) => setAttributes({ heading: value })}
+						placeholder={__('Section Heading', 'seon')}
+						allowedFormats={['core/bold', 'core/italic']}
+					/>
+					<RichText
+						tagName="p"
+						className="customer-journey__intro"
+						value={intro}
+						onChange={(value) => setAttributes({ intro: value })}
+						placeholder={__('Section Intro', 'seon')}
+					/>
+				</div>
 				<div {...innerBlocksProps} />
 			</section>
 		</>
