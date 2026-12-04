@@ -5,11 +5,25 @@ import {
 	withScope,
 } from '@wordpress/interactivity'
 
+function modifierHeld(event) {
+	return event.ctrlKey || event.shiftKey || event.altKey || event.metaKey
+}
+
 const { state } = store('seon/customer-journey', {
 	state: {
 		get isActive() {
 			const context = getContext()
 			return context.index === context.activeStage
+		},
+
+		get isCompleted() {
+			const context = getContext()
+			return context.index < context.activeStage
+		},
+
+		get isUpcoming() {
+			const context = getContext()
+			return context.index > context.activeStage
 		},
 
 		get isHoldingActive() {
@@ -42,7 +56,7 @@ const { state } = store('seon/customer-journey', {
 			const context = getContext()
 			context.activeStage = context.index
 			context.hoveredStage = null
-			if (!context.reducedMotion) context.paused = false
+			if (!context.reducedMotion) context.paused = true
 		},
 		hover(event) {
 			if (event.pointerType !== 'mouse') return
@@ -60,6 +74,36 @@ const { state } = store('seon/customer-journey', {
 			} else if (!event.currentTarget.contains(event.relatedTarget)) {
 				context.focus = false
 			}
+		},
+		keydown(event) {
+			if (modifierHeld(event)) return // skip if user is holding a modifier key
+
+			const keys = {
+				ArrowDown: 1,
+				ArrowUp: -1,
+			}
+
+			if (!(event.key in keys)) return // skip if a key we don't care about was pressed
+
+			const { totalStages } = getContext()
+			const t = event.target
+
+			const toggles = [
+				...event.currentTarget.querySelectorAll(
+					'.customer-journey-tab__toggle'
+				),
+			]
+
+			if (toggles.indexOf(t) < 0) return
+
+			event.preventDefault()
+
+			const idx = Number(t.dataset.stageIndex)
+			const dir = keys[event.key]
+			const nextStep = Math.max(0, Math.min(totalStages - 1, idx + dir))
+
+			toggles[nextStep].click()
+			toggles[nextStep].focus()
 		},
 		togglePaused() {
 			const context = getContext()
@@ -98,7 +142,7 @@ const { state } = store('seon/customer-journey', {
 				video.play().catch(() => {}) // discard errors
 			} else {
 				video.pause()
-				// rewind only when the stage closes
+				// rewind when step closes
 				if (!state.isActive) video.currentTime = 0
 			}
 		},
