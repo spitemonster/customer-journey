@@ -20,7 +20,8 @@ return array(
 			),
 			'color' => array(
 				'background' => true,
-				'text' => true
+				'text' => true,
+				'heading' => true
 			),
 			'spacing' => array(
 				'padding' => true,

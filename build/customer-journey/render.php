@@ -81,11 +81,14 @@
 	]);
 ?>
 
-<section <?= get_block_wrapper_attributes($wrapper_attributes); ?>
+<section 
+	<?= get_block_wrapper_attributes($wrapper_attributes); ?>
 	<?= wp_interactivity_data_wp_context($interactivity_context) ?> data-wp-class--is-advancing="state.isAdvancing"
 	data-wp-watch--autoplay="callbacks.startAutoplay" data-wp-init--motion="callbacks.watchReducedMotion"
 	data-wp-on--focusin="actions.focus"
-	data-wp-on--focusout="actions.focus">
+	data-wp-on--focusout="actions.focus"
+	data-wp-on--keydown="actions.keydown"
+	>
 
 	<div class="customer-journey__header">
 		<?php if (!empty($heading)) {
@@ -116,21 +119,28 @@
 				$media_html = '';
 
 				if ($media_id) {
-					$mime = (string) get_post_mime_type($media_id);
+					$media_type = (string) get_post_mime_type($media_id);
 
-					if (strpos($mime, 'image/') === 0) {
+					if (strpos($media_type, 'image/') === 0) {
 						$media_type = 'image';
 						$media_html = wp_get_attachment_image($media_id, 'large', false, [
 							'class' => 'customer-journey__image',
 							'loading' => 0 === $idx ? 'eager' : 'lazy',
 						]);
-					} elseif (strpos($mime, 'video/') === 0) {
+					} elseif (strpos($media_type, 'video/') === 0) {
 						$src = wp_get_attachment_url($media_id);
 						if ($src) {
 							$media_type = 'video';
 							$has_video = true;
 							$media_html = sprintf(
-								'<video class="customer-journey__video" src="%s" muted loop playsinline preload="metadata"></video>',
+								'<video 
+									class="customer-journey__video" 
+									src="%s" 
+									muted 
+									loop 
+									playsinline 
+									preload="metadata"
+									></video>',
 								esc_url($src)
 							);
 						}
@@ -139,7 +149,9 @@
 
 			?>
 				<li class="customer-journey-tab" 
+					data-wp-class--is-upcoming="state.isUpcoming"
 					data-wp-class--is-active="state.isActive"
+					data-wp-class--is-completed="state.isCompleted"
 					data-wp-on--pointerenter="actions.hover"
 					data-wp-on--pointerleave="actions.hover"
 					<?php echo wp_interactivity_data_wp_context(
@@ -147,27 +159,36 @@
 					); ?>
 					>
 
-					<button type="button" id="<?= esc_attr($stage_id . '-toggle') ?>" class="customer-journey-tab__toggle"
-						aria-controls="<?= esc_attr($stage_id . '-content') ?>" data-wp-on--click="actions.select"
-						data-wp-bind--aria-expanded="state.isActive">
+					<button 
+						type="button" 
+						id="<?= esc_attr($stage_id . '-toggle') ?>" 
+						class="customer-journey-tab__toggle"
+						aria-controls="<?= esc_attr($stage_id . '-content') ?>" 
+						data-wp-on--click="actions.select"
+						data-wp-bind--aria-expanded="state.isActive"
+						data-stage-index="<?= $idx; ?>"
+						>
+
 						<span class="customer-journey-tab__marker">
-							<?= esc_html($idx + 1) ?>
+							<span class="tab-marker-count">
+								<?= esc_html($idx + 1) ?>
+							</span>
 						</span>
 						<span class="customer-journey-tab__label">
 							<?php echo esc_html(wp_strip_all_tags(($label))) ?>
 						</span>
 					</button>
 
-					<div id="<?= esc_attr($stage_id . '-content') ?>" class="customer-journey-tab__content">
-						<div class="customer-journey-tab__description">
+					<figure id="<?= esc_attr($stage_id . '-content') ?>" class="customer-journey-tab__content">
+						<figcaption class="customer-journey-tab__description">
 							<?php echo wp_kses_post($description); ?>
-						</div>
+						</figcaption>
 						<?php if (!empty($media_html)): ?>
 							<div class="customer-journey-tab__media" data-wp-watch="callbacks.syncVideo">
 								<?= $media_html; ?>
 							</div>
 						<?php endif; ?>
-					</div>
+					</figure>
 				</li>
 			<?php endforeach; ?>
 		</ol>
