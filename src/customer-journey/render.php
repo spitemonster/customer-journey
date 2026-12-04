@@ -81,11 +81,14 @@
 	]);
 ?>
 
-<section <?= get_block_wrapper_attributes($wrapper_attributes); ?>
+<section 
+	<?= get_block_wrapper_attributes($wrapper_attributes); ?>
 	<?= wp_interactivity_data_wp_context($interactivity_context) ?> data-wp-class--is-advancing="state.isAdvancing"
 	data-wp-watch--autoplay="callbacks.startAutoplay" data-wp-init--motion="callbacks.watchReducedMotion"
 	data-wp-on--focusin="actions.focus"
-	data-wp-on--focusout="actions.focus">
+	data-wp-on--focusout="actions.focus"
+	data-wp-on--keydown="actions.keydown"
+	>
 
 	<div class="customer-journey__header">
 		<?php if (!empty($heading)) {
@@ -116,15 +119,15 @@
 				$media_html = '';
 
 				if ($media_id) {
-					$mime = (string) get_post_mime_type($media_id);
+					$media_type = (string) get_post_mime_type($media_id);
 
-					if (strpos($mime, 'image/') === 0) {
+					if (strpos($media_type, 'image/') === 0) {
 						$media_type = 'image';
 						$media_html = wp_get_attachment_image($media_id, 'large', false, [
 							'class' => 'customer-journey__image',
 							'loading' => 0 === $idx ? 'eager' : 'lazy',
 						]);
-					} elseif (strpos($mime, 'video/') === 0) {
+					} elseif (strpos($media_type, 'video/') === 0) {
 						$src = wp_get_attachment_url($media_id);
 						if ($src) {
 							$media_type = 'video';
