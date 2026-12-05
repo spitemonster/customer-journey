@@ -6,7 +6,7 @@
   "title": "Customer Journey",
   "category": "widgets",
   "icon": "groups",
-  "description": "Example block scaffolded with Create Block tool.",
+  "description": "Display a list of Customer Journey Stage blocks.",
   "example": {},
   "supports": {
     "align": [

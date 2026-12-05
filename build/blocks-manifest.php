@@ -9,7 +9,7 @@ return array(
 		'title' => 'Customer Journey',
 		'category' => 'widgets',
 		'icon' => 'groups',
-		'description' => 'Example block scaffolded with Create Block tool.',
+		'description' => 'Display a list of Customer Journey Stage blocks.',
 		'example' => array(
 			
 		),
@@ -88,6 +88,7 @@ return array(
 		),
 		'textdomain' => 'seon',
 		'icon' => 'editor-ol',
+		'description' => 'Display a label, content and media inside a Customer Journey block.',
 		'attributes' => array(
 			'label' => array(
 				'type' => 'string',

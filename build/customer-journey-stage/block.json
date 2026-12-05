@@ -8,6 +8,7 @@
   ],
   "textdomain": "seon",
   "icon": "editor-ol",
+  "description": "Display a label, content and media inside a Customer Journey block.",
   "attributes": {
     "label": {
       "type": "string",
