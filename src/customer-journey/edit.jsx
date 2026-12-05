@@ -6,26 +6,42 @@ import {
 	InspectorControls,
 	BlockControls,
 	HeadingLevelDropdown,
+	store as blockEditorStore,
 } from '@wordpress/block-editor'
 
 import { ToggleControl, RangeControl, PanelBody } from '@wordpress/components'
+import { useSelect } from '@wordpress/data'
 
+const STAGE = 'seon/customer-journey-stage'
+const MAX_STAGES = 6
+
+// lock first three from being removed
 const TEMPLATE = [
-	['seon/customer-journey-stage'],
-	['seon/customer-journey-stage'],
-	['seon/customer-journey-stage'],
+	[STAGE, { lock: { remove: true } }],
+	[STAGE, { lock: { remove: true } }],
+	[STAGE, { lock: { remove: true } }],
 ]
 
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
 	const { heading, headingLevel, intro, autoplay, autoplayInterval } =
 		attributes
 
+	const stageCount = useSelect(
+		(select) => select(blockEditorStore).getBlockCount(clientId),
+		[clientId]
+	)
+
 	const blockProps = useBlockProps({
-		className: 'customer-journey',
+		className: 'customer-journey is-enhanced',
 	})
+
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'customer-journey__stages' },
-		{ template: TEMPLATE, orientation: 'vertical' }
+		{
+			template: TEMPLATE,
+			orientation: 'vertical',
+			allowedBlocks: stageCount >= MAX_STAGES ? [] : [STAGE],
+		}
 	)
 
 	return (

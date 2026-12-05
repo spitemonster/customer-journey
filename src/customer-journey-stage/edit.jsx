@@ -7,13 +7,47 @@ import {
 	MediaUpload,
 	MediaUploadCheck,
 	MediaReplaceFlow,
+	store as blockEditorStore,
 } from '@wordpress/block-editor'
 import { PanelBody, Button, ToolbarButton } from '@wordpress/components'
+import { useSelect } from '@wordpress/data'
+import { useState, useEffect } from '@wordpress/element'
 
 const ALLOWED_MEDIA_TYPES = ['image', 'video']
 
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
 	const { label, description, mediaId, mediaType, mediaUrl } = attributes
+
+	// store the selected stage block so it stays active if the user focuses on something else
+	const { order, selectedId } = useSelect(
+		(select) => {
+			const {
+				getBlockRootClientId,
+				getBlockOrder,
+				getSelectedBlockClientId,
+			} = select(blockEditorStore)
+			return {
+				order: getBlockOrder(getBlockRootClientId(clientId)),
+				selectedId: getSelectedBlockClientId(),
+			}
+		},
+		[clientId]
+	)
+
+	const [lastSelectedId, setLastSelectedId] = useState(null)
+
+	useEffect(() => {
+		if (order.includes(selectedId)) setLastSelectedId(selectedId)
+	}, [order, selectedId])
+
+	const activeId = order.includes(lastSelectedId) ? lastSelectedId : order[0]
+	const isActive = activeId === clientId
+
+	const blockProps = useBlockProps({
+		className: isActive
+			? 'customer-journey-tab is-active'
+			: 'customer-journey-tab',
+	})
 
 	const onSelectMedia = (media) =>
 		setAttributes({
