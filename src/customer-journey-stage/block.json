@@ -5,12 +5,18 @@
 	"title": "Customer Journey Stage",
 	"parent": [ "seon/customer-journey" ],
 	"textdomain": "seon",
+	"icon": "editor-ol",
 	"attributes": {
 		"label": { "type": "string", "default": "" },
 		"description": { "type": "string", "default": "" },
 		"mediaId": { "type": "number", "default": 0 },
-		"mediaType": { "type": "string", "default": "", "enum": [ "", "image", "video" ] },
-		"mediaUrl": { "type": "string", "default": "" }
+		"mediaType": {
+			"type": "string",
+			"default": "",
+			"enum": [ "", "image", "video" ]
+		},
+		"mediaUrl": { "type": "string", "default": "" },
+		"mediaAlt": { "type": "string", "default": "" }
 	},
 	"supports": { "html": false, "reusable": false },
 	"editorScript": "file:./index.js"

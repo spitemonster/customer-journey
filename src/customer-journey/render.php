@@ -145,6 +145,8 @@
 				$media_type = '';
 				$media_html = '';
 
+				$media_alt = $stage_attributes['mediaAlt'];
+
 				if ($media_id) {
 					$mime = (string) get_post_mime_type($media_id);
 
@@ -181,7 +183,7 @@
 						>
 
 						<span class="customer-journey-tab__marker">
-							<span class="tab-marker-count" aria-hidden="true">
+							<span class="customer-journey-tab__count" aria-hidden="true">
 								<?= esc_html($idx + 1) ?>
 							</span>
 						</span>
@@ -191,23 +193,36 @@
 					</button>
 
 					<div id="<?= esc_attr($stage_id . '-content') ?>" class="customer-journey-tab__content">
+						
 						<div id="<?= esc_attr($stage_id . '-description') ?>" class="customer-journey-tab__description">
 							<?php echo wp_kses_post($description); ?>
 						</div>
+
 						<?php if (!empty($media_type)): ?>
 							<div class="customer-journey-tab__media" data-wp-watch="callbacks.syncVideo">
 								<?php if ($media_type == 'image'): 
+									$img_options = [
+										'loading' => $idx > 0 ? 'lazy' : 'eager',
+									];
+
+									// wp will pull the media's alt text by default if not included in options array
+									if (!empty($media_alt)) {
+										$img_options['alt'] = esc_attr($media_alt);
+									}
+
 									echo wp_get_attachment_image(
 										$media_id, 
 										[640, 600], 
 										false, 
-										[
-											'loading' => $idx > 0 ? 'lazy' : 'eager'
-										]
+										$img_options
 									);
 									?>
 								<?php elseif ($media_type == 'video'): 
 									$src = wp_get_attachment_url($media_id);
+									$description = 
+										!empty($media_alt) 
+											? esc_attr($media_alt) 
+											: wp_get_attachment_caption($media_id);
 								?>
 									<video 
 										class="customer-journey__video" 
@@ -218,10 +233,11 @@
 										data-wp-bind--controls="!context.enhanced"
 										data-wp-bind--aria-hidden="state.videoHidden"
 										tabindex="-1"
+										<?php if (!empty($description)): ?>
+											aria-label="<?= esc_attr($description) ?>"
+										<?php endif; ?>
 										preload="<?= $idx === 0 ? 'metadata' : 'none' ?>"
 									></video>
-								<?php else: ?>
-									<?php wp_die('how did i get here?'); ?>
 								<?php endif; ?>
 							</div>
 						<?php endif; ?>
