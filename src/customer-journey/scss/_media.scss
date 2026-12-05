@@ -24,11 +24,20 @@
 		object-position: center center;
 	}
 
-	@media (min-width: variables.$viewport_min_width) and (scripting: enabled) {
-		position: absolute;
-		top: var(--cj-body-padding);
-		right: var(--cj-body-padding);
+	@media (min-width: variables.$viewport_min_width) {
+		@media (scripting: enabled) {
+			position: absolute;
+			top: var(--cj-body-padding);
+			right: var(--cj-body-padding);
 
-		max-width: var(--cj-media-width);
+			max-width: var(--cj-media-width);
+
+			&:not(.is-active .customer-journey-tab__media) {
+				display: none;
+			}
+		}
+		@media (scripting: none) {
+			margin-block-start: calc(var(--cj-marker-lg) * -1);
+		}
 	}
 }
