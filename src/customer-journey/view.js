@@ -96,6 +96,8 @@ const { state } = store('seon/customer-journey', {
 			const keys = {
 				ArrowDown: 1,
 				ArrowUp: -1,
+				Home: -Infinity,
+				End: Infinity,
 			}
 
 			if (!(event.key in keys)) return // skip if a key we don't care about was pressed
@@ -117,8 +119,17 @@ const { state } = store('seon/customer-journey', {
 			const dir = keys[event.key]
 			const nextStep = Math.max(0, Math.min(totalStages - 1, idx + dir))
 
-			toggles[nextStep].click()
-			toggles[nextStep].focus()
+			const next = toggles[nextStep]
+			const description = document.getElementById(
+				next.id.replace(/-toggle$/, '-description')
+			)
+
+			next.click()
+			// set before focus; the binding adds it a tick later and voiceover would read it twice
+			if (description?.textContent.trim()) {
+				next.setAttribute('aria-describedby', description.id)
+			}
+			next.focus()
 		},
 		togglePaused() {
 			const context = getContext()
