@@ -8,7 +8,7 @@ return array(
 		'version' => '0.1.0',
 		'title' => 'Customer Journey',
 		'category' => 'widgets',
-		'icon' => 'smiley',
+		'icon' => 'groups',
 		'description' => 'Example block scaffolded with Create Block tool.',
 		'example' => array(
 			
@@ -18,14 +18,14 @@ return array(
 				'wide',
 				'full'
 			),
-			'color' => array(
-				'background' => true,
-				'text' => true,
-				'heading' => true
-			),
 			'spacing' => array(
 				'padding' => true,
 				'blockGap' => true
+			),
+			'color' => array(
+				'text' => true,
+				'heading' => true,
+				'background' => true
 			),
 			'html' => false,
 			'interactivity' => true
@@ -87,6 +87,7 @@ return array(
 			'seon/customer-journey'
 		),
 		'textdomain' => 'seon',
+		'icon' => 'editor-ol',
 		'attributes' => array(
 			'label' => array(
 				'type' => 'string',
@@ -110,6 +111,10 @@ return array(
 				)
 			),
 			'mediaUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'mediaAlt' => array(
 				'type' => 'string',
 				'default' => ''
 			)

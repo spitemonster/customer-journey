@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "title": "Customer Journey",
   "category": "widgets",
-  "icon": "smiley",
+  "icon": "groups",
   "description": "Example block scaffolded with Create Block tool.",
   "example": {},
   "supports": {
@@ -13,14 +13,14 @@
       "wide",
       "full"
     ],
-    "color": {
-      "background": true,
-      "text": true,
-      "heading": true
-    },
     "spacing": {
       "padding": true,
       "blockGap": true
+    },
+    "color": {
+      "text": true,
+      "heading": true,
+      "background": true
     },
     "html": false,
     "interactivity": true
