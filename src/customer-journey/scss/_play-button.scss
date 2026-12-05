@@ -30,6 +30,7 @@
 	}
 
 	&.is-paused {
+
 		svg.pause {
 			visibility: hidden;
 		}
@@ -40,6 +41,7 @@
 	}
 
 	&:not(.is-paused) {
+
 		svg.pause {
 			visibility: visible;
 		}

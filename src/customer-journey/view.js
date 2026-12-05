@@ -73,10 +73,14 @@ const { state } = store( 'seon/customer-journey', {
 			context.hoveredStage = null;
 			context.elapsed = 0;
 			context.isAdvancing = false;
-			if ( context.reducedMotion ) context.paused = true;
+			if ( context.reducedMotion ) {
+				context.paused = true;
+			}
 		},
 		hover( event ) {
-			if ( event.pointerType !== 'mouse' ) return;
+			if ( event.pointerType !== 'mouse' ) {
+				return;
+			}
 			const context = getContext();
 			if ( event.type === 'pointerenter' ) {
 				context.hoveredStage = context.index;
@@ -87,10 +91,13 @@ const { state } = store( 'seon/customer-journey', {
 		focus( event ) {
 			const context = getContext();
 			if ( event.type === 'focusin' ) {
-				if ( event.target.matches( '.customer-journey__play-button' ) )
+				if (
+					event.target.matches( '.customer-journey__play-button' )
+				) {
 					context.focus = false;
-				else if ( event.target.matches( ':focus-visible' ) )
+				} else if ( event.target.matches( ':focus-visible' ) ) {
 					context.focus = true;
+				}
 			} else if (
 				! event.currentTarget.contains( event.relatedTarget )
 			) {
@@ -98,7 +105,10 @@ const { state } = store( 'seon/customer-journey', {
 			}
 		},
 		keydown( event ) {
-			if ( modifierHeld( event ) ) return; // skip if user is holding a modifier key
+			// skip if user is holding a modifier key
+			if ( modifierHeld( event ) ) {
+				return;
+			}
 
 			const keys = {
 				ArrowDown: 1,
@@ -107,9 +117,11 @@ const { state } = store( 'seon/customer-journey', {
 				End: Infinity,
 			};
 
-			if ( ! ( event.key in keys ) ) return; // skip if a key we don't care about was pressed
+			// skip if a key we don't care about was pressed
+			if ( ! ( event.key in keys ) ) {
+				return;
+			}
 
-			const { totalStages } = getContext();
 			const t = event.target;
 
 			const toggles = [
@@ -118,10 +130,13 @@ const { state } = store( 'seon/customer-journey', {
 				),
 			];
 
-			if ( toggles.indexOf( t ) < 0 ) return;
+			if ( toggles.indexOf( t ) < 0 ) {
+				return;
+			}
 
 			event.preventDefault();
 
+			const { totalStages } = getContext();
 			const idx = Number( t.dataset.stageIndex );
 			const dir = keys[ event.key ];
 			const nextStep = Math.max(
@@ -129,12 +144,7 @@ const { state } = store( 'seon/customer-journey', {
 				Math.min( totalStages - 1, idx + dir )
 			);
 
-			const next = toggles[ nextStep ];
-			const description = document.getElementById(
-				next.id.replace( /-toggle$/, '-description' )
-			);
-
-			next.focus();
+			toggles[ nextStep ].focus();
 		},
 		togglePaused() {
 			const context = getContext();
@@ -154,11 +164,15 @@ const { state } = store( 'seon/customer-journey', {
 				'(prefers-reduced-motion: reduce)'
 			);
 			context.reducedMotion = prefersReducedMotion.matches;
-			if ( prefersReducedMotion.matches ) context.paused = true;
+			if ( prefersReducedMotion.matches ) {
+				context.paused = true;
+			}
 
 			const onChange = withScope( ( e ) => {
 				context.reducedMotion = e.matches;
-				if ( e.matches ) context.paused = true;
+				if ( e.matches ) {
+					context.paused = true;
+				}
 			} );
 			prefersReducedMotion.addEventListener( 'change', onChange );
 
@@ -188,31 +202,41 @@ const { state } = store( 'seon/customer-journey', {
 			const { ref } = getElement();
 			const video = ref.querySelector( 'video' );
 
-			if ( ! video ) return; // don't try and run if there's no video
+			// don't try and run if there's no video
+			if ( ! video ) {
+				return;
+			}
 
 			if ( shouldPlay ) {
 				video.play().catch( () => {} ); // discard errors
 			} else {
 				video.pause();
 				// rewind when step closes
-				if ( ! state.isActive ) video.currentTime = 0;
+				if ( ! state.isActive ) {
+					video.currentTime = 0;
+				}
 			}
 		},
 
 		startAutoplay() {
+			if ( ! state.isAdvancing ) {
+				return;
+			}
+
 			const context = getContext();
-
-			if ( ! state.isAdvancing ) return;
-
 			let stopped = false;
 			let frame;
 			let last;
 
 			const tick = withScope( ( now ) => {
-				if ( stopped ) return;
+				if ( stopped ) {
+					return;
+				}
 
 				// cap the delta so returning from a background tab doesn't skip ahead
-				if ( last ) context.elapsed += Math.min( now - last, 100 );
+				if ( last ) {
+					context.elapsed += Math.min( now - last, 100 );
+				}
 				last = now;
 
 				if ( context.elapsed >= context.interval * 1000 ) {

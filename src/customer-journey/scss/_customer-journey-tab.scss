@@ -1,6 +1,6 @@
-@use 'variables';
-@use 'media';
-@use 'tab-marker';
+@use "variables";
+@use "media";
+@use "tab-marker";
 
 .customer-journey-tab {
 	--cj-stage-padding: 0px;
@@ -16,39 +16,35 @@
 
 	// line
 	&:not(:last-of-type)::before {
-		content: '';
+		content: "";
 		grid-column: 1;
 		grid-row: 1 / -1;
 		justify-self: center;
 		width: 1px;
 		margin-block-start: calc(var(--cj-marker-lg) / 2);
-		margin-block-end: calc(
-			-1 * (var(--cj-stage-padding) * 2 + var(--cj-marker-lg) / 2)
-		);
+		margin-block-end: calc(-1 * (var(--cj-stage-padding) * 2 + var(--cj-marker-lg) / 2));
 		background: var(--cj-border-light);
 		transition: margin var(--cj-global-transition);
 	}
 
 	&.is-completed {
+
 		&::before {
 			background: var(--cj-accent);
 		}
 	}
 
 	&.is-active {
+
 		&::before {
-			background: linear-gradient(
-				var(--cj-accent) var(--cj-progress, 0%),
-				var(--cj-border-light) var(--cj-progress, 0%)
-			);
-			margin-block-end: calc(
-				-1 * (var(--cj-stage-padding) + var(--cj-marker-lg) / 2)
-			);
+			background: linear-gradient(var(--cj-accent) var(--cj-progress, 0%), var(--cj-border-light) var(--cj-progress, 0%));
+			margin-block-end: calc(-1 * (var(--cj-stage-padding) + var(--cj-marker-lg) / 2));
 		}
 	}
 
 	// accordion only exists once js is running, otherwise every stage stays open
 	@media (scripting: enabled) {
+
 		&:not(.is-active) {
 			grid-template-rows: min-content 0fr;
 		}
@@ -65,6 +61,7 @@
 	}
 
 	@media (forced-colors: active) {
+
 		&::before {
 			background: CanvasText;
 		}
@@ -93,6 +90,7 @@
 	}
 
 	&:is(.is-style-inverse .customer-journey-tab__toggle) {
+
 		&:focus-visible {
 			outline-color: var(--cj-accent);
 		}
@@ -107,6 +105,7 @@
 	grid-column-start: 2;
 
 	@media (min-width: variables.$viewport_min_width) {
+
 		&:is(.is-active .customer-journey-tab__label) {
 			color: var(--cj-accent);
 		}
@@ -124,7 +123,7 @@
 	&:is(.is-active .customer-journey-tab__count) {
 		opacity: 1;
 		z-index: 99;
-		color: white;
+		color: #fff;
 		place-content: center;
 		display: block;
 		height: 100%;
@@ -132,6 +131,7 @@
 	}
 
 	@media (forced-colors: active) {
+
 		&:is(.is-active .customer-journey-tab__count) {
 			color: HighlightText;
 		}
@@ -159,6 +159,7 @@
 	}
 
 	@media (scripting: enabled) {
+
 		&:not(.is-active .customer-journey-tab__content) {
 			visibility: hidden;
 		}

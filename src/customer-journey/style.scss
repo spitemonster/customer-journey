@@ -1,6 +1,6 @@
-@use 'scss/variables';
-@use 'scss/play-button';
-@use 'scss/customer-journey-tab';
+@use "scss/variables";
+@use "scss/play-button";
+@use "scss/customer-journey-tab";
 
 // main block
 .customer-journey {
@@ -17,9 +17,9 @@
 	--cj-media-ratio: 16 / 15;
 
 	--cj-bg-dark: var(--wp--preset--color--background-inverse);
-	--cj-bg-light: white;
-	--cj-fg-light: white;
-	--cj-fg-dark: black;
+	--cj-bg-light: #fff;
+	--cj-fg-light: #fff;
+	--cj-fg-dark: #000;
 	--cj-fg-gray: color-mix(
 		in srgb,
 		var(--wp--preset--color--inverse-primary) 70%,
@@ -61,23 +61,11 @@
 		--cj-heading: var(--cj-fg-light);
 		--cj-subtitle: var(--cj-fg-gray);
 	}
-
-	&:not(.is-style-inverse) {
-		.customer-journey__body {
-			background-color: var(--wp--preset--color--background-tertiary);
-			background-image: radial-gradient(
-				circle,
-				rgba(0, 0, 0, 0.1) 1.05px,
-				transparent 1.25px
-			);
-			background-size: 12.544px 12.544px;
-		}
-	}
 }
 
 .customer-journey__header {
 	// force spacing between header and intro
-	& > * {
+	> * {
 		margin: 0;
 	}
 
@@ -105,6 +93,16 @@
 	max-width: var(--wp--custom--sizes--container-max-width, 80rem);
 	margin-inline: auto;
 
+	&:not(.is-style-inverse .customer-journey__body) {
+		background-color: var(--wp--preset--color--background-tertiary);
+		background-image: radial-gradient(
+			circle,
+			rgba(0, 0, 0, 0.1) 1.05px,
+			transparent 1.25px
+		);
+		background-size: 12.544px 12.544px;
+	}
+
 	@media (min-width: variables.$viewport_min_width) {
 		padding: var(--cj-body-padding);
 
@@ -112,7 +110,6 @@
 		--cj-media-width: min(100cqi, 40rem);
 
 		display: grid;
-		// false column 2 so content of tabs shrinks as window does
 		grid-template-columns: minmax(0, 25rem) min(100%, 40rem);
 		justify-content: space-between;
 		column-gap: var(--cj-gap-lg);
@@ -120,7 +117,7 @@
 
 		// reserve media height
 		&::after {
-			content: '';
+			content: "";
 			grid-area: 1 / 2;
 			height: calc(var(--cj-media-width) / (var(--cj-media-ratio)));
 		}
