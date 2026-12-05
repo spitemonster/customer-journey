@@ -143,7 +143,6 @@
 
 				$media_id = absint($stage_attributes['mediaId'] ?? 0);
 				$media_type = '';
-				$media_html = '';
 
 				$media_alt = $stage_attributes['mediaAlt'];
 
