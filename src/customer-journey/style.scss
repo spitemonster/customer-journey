@@ -5,6 +5,7 @@
 // main block
 .customer-journey {
 	interpolate-size: allow-keywords;
+	transition-behavior: allow-discrete;
 	--cj-marker-lg: 3rem;
 	--cj-marker-sm: 1rem;
 	--cj-marker-gap: 2rem;
@@ -88,10 +89,6 @@
 
 .customer-journey__heading {
 	color: var(--cj-heading);
-}
-
-.customer-journey-tab__description {
-	color: var(--cj-subtitle);
 }
 
 .customer-journey-tab__label {

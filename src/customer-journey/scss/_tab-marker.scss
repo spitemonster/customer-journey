@@ -44,7 +44,9 @@
 		inset: 0;
 		border: 1px solid var(--cj-marker-border-color);
 		background: var(--cj-background);
-		transition: background var(--cj-global-transition);
+		transition:
+			background var(--cj-global-transition),
+			border-color var(--cj-global-transition);
 	}
 
 	&:is(.is-active .customer-journey-tab__marker) {
@@ -61,6 +63,17 @@
 		}
 	}
 
+	&:is(.is-completed .customer-journey-tab__marker) {
+		&::after {
+			background: var(--cj-accent);
+			border-color: var(--cj-accent);
+		}
+	}
+
 	@media (forced-colors: active) {
+		&:is(.is-active .customer-journey-tab__marker) {
+			background: Highlight;
+			border-color: Highlight;
+		}
 	}
 }
