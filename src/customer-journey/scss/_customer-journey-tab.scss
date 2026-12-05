@@ -7,9 +7,12 @@
 
 	display: grid;
 	grid-template-columns: var(--cj-marker-lg) minmax(0, 1fr);
-	grid-template-rows: min-content min-content;
+	grid-template-rows: min-content 1fr;
 	column-gap: 1rem;
 	padding-block: var(--cj-stage-padding);
+	transition:
+		padding var(--cj-global-transition),
+		grid-template-rows var(--cj-global-transition);
 
 	// line
 	&:not(:last-of-type)::before {
@@ -32,24 +35,6 @@
 		}
 	}
 
-	// accordion only exists once js is running, otherwise every stage stays open
-	@media (scripting: enabled) {
-		&:not(.is-active) {
-			grid-template-rows: min-content 0fr;
-
-			.customer-journey-tab__content {
-				height: 0;
-				overflow: hidden;
-				visibility: hidden;
-			}
-
-			// display: none keeps lazy media from loading until its stage opens
-			.customer-journey-tab__media {
-				display: none;
-			}
-		}
-	}
-
 	&.is-active {
 		&::before {
 			background: linear-gradient(
@@ -62,25 +47,20 @@
 		}
 	}
 
+	// accordion only exists once js is running, otherwise every stage stays open
+	@media (scripting: enabled) {
+		&:not(.is-active) {
+			grid-template-rows: min-content 0fr;
+		}
+	}
+
 	@media (min-width: variables.$viewport_min_width) {
 		--cj-stage-padding: 1.5rem;
 
 		column-gap: var(--cj-gap-lg);
-		transition: padding var(--cj-global-transition);
-
-		.customer-journey-tab__content {
-			row-gap: 0;
-		}
 
 		&.is-active {
 			padding-bottom: 0;
-			.customer-journey-tab__label {
-				color: var(--cj-accent);
-			}
-
-			.customer-journey-tab__description {
-				font-size: var(--wp--preset--font-size--small);
-			}
 		}
 	}
 
@@ -88,20 +68,11 @@
 		&::before {
 			background: CanvasText;
 		}
-
-		&.is-active {
-			.is-active {
-				.customer-journey-tab__marker::after {
-					background: Highlight;
-					border-color: Highlight;
-				}
-
-				.customer-journey-tab__count {
-					color: HighlightText;
-				}
-			}
-		}
 	}
+}
+
+.customer-journey-tab__description {
+	color: var(--cj-subtitle);
 }
 
 .customer-journey-tab__toggle {
@@ -118,8 +89,13 @@
 	min-height: var(--cj-marker-lg);
 
 	&:focus-visible {
-		outline: 2px solid transparent;
-		box-shadow: var(--wp--custom--focus-ring);
+		outline: 2px solid var(--cj-heading);
+	}
+
+	&:is(.is-style-inverse .customer-journey-tab__toggle) {
+		&:focus-visible {
+			outline-color: var(--cj-accent);
+		}
 	}
 }
 
@@ -129,6 +105,12 @@
 	font-weight: 600;
 	place-content: center;
 	grid-column-start: 2;
+
+	@media (min-width: variables.$viewport_min_width) {
+		&:is(.is-active .customer-journey-tab__label) {
+			color: var(--cj-accent);
+		}
+	}
 }
 
 .customer-journey-tab__count {
@@ -148,6 +130,12 @@
 		height: 100%;
 		width: 100%;
 	}
+
+	@media (forced-colors: active) {
+		&:is(.is-active .customer-journey-tab__count) {
+			color: HighlightText;
+		}
+	}
 }
 
 .customer-journey-tab__content {
@@ -155,15 +143,24 @@
 	grid-column-start: 2;
 
 	display: grid;
-	grid-template-rows: min-content min-content;
 	gap: var(--cj-gap-lg);
 
-	@media (min-width: variables.$viewport_min_width) and (scripting: none) {
-		grid-template-columns: minmax(0, 1fr) var(--cj-media-width);
-		column-gap: var(--cj-gap-lg);
+	overflow: hidden;
 
-		.customer-journey-tab__media {
-			margin-block-start: calc(var(--cj-marker-lg) * -1);
+	transition: visibility var(--cj-global-transition);
+
+	@media (min-width: variables.$viewport_min_width) {
+		row-gap: 0;
+
+		@media (scripting: none) {
+			grid-template-columns: minmax(0, 1fr) var(--cj-media-width);
+			column-gap: var(--cj-gap-lg);
+		}
+	}
+
+	@media (scripting: enabled) {
+		&:not(.is-active .customer-journey-tab__content) {
+			visibility: hidden;
 		}
 	}
 }
