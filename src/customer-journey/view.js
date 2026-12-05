@@ -26,6 +26,15 @@ const { state } = store('seon/customer-journey', {
 			return context.index > context.activeStage
 		},
 
+		// only the active stage reads its description on focus
+		get describedBy() {
+			return state.isActive ? getContext().descriptionId : null
+		},
+
+		get videoHidden() {
+			return getContext().enhanced ? 'true' : null
+		},
+
 		get isHoldingActive() {
 			const context = getContext()
 			return context.hoveredStage === context.activeStage
@@ -35,6 +44,7 @@ const { state } = store('seon/customer-journey', {
 			const context = getContext()
 			return (
 				context.totalStages > 1 &&
+				context.inView &&
 				!context.paused &&
 				!context.focus &&
 				!state.isHoldingActive
@@ -43,7 +53,12 @@ const { state } = store('seon/customer-journey', {
 
 		get shouldPlayVideo() {
 			const context = getContext()
-			return state.isActive && !context.paused && !state.isHoldingActive
+			return (
+				state.isActive &&
+				context.inView &&
+				!context.paused &&
+				!state.isHoldingActive
+			)
 		},
 
 		get playPauseLabel() {
@@ -129,6 +144,22 @@ const { state } = store('seon/customer-journey', {
 			// clean up
 			return () =>
 				prefersReducedMotion.removeEventListener('change', onChange)
+		},
+
+		// only autoplay while the section is meaningfully on screen
+		watchInView() {
+			const context = getContext()
+			const { ref } = getElement()
+
+			const observer = new IntersectionObserver(
+				withScope(([entry]) => {
+					context.inView = entry.isIntersecting
+				}),
+				{ rootMargin: '-25% 0px' } // must reach the middle half of the viewport
+			)
+			observer.observe(ref)
+
+			return () => observer.disconnect()
 		},
 
 		syncVideo() {
