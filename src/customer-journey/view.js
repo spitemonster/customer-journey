@@ -35,30 +35,19 @@ const { state } = store( 'seon/customer-journey', {
 			return getContext().enhanced ? 'true' : null;
 		},
 
-		get isHoldingActive() {
-			const context = getContext();
-			return context.hoveredStage === context.activeStage;
-		},
-
 		get isAdvancing() {
 			const context = getContext();
 			return (
 				context.totalStages > 1 &&
 				context.inView &&
 				! context.paused &&
-				! context.focus &&
-				! state.isHoldingActive
+				! context.focus
 			);
 		},
 
 		get shouldPlayVideo() {
 			const context = getContext();
-			return (
-				state.isActive &&
-				context.inView &&
-				! context.paused &&
-				! state.isHoldingActive
-			);
+			return state.isActive && context.inView && ! context.paused;
 		},
 
 		get playPauseLabel() {
@@ -73,19 +62,22 @@ const { state } = store( 'seon/customer-journey', {
 			context.hoveredStage = null;
 			context.elapsed = 0;
 			context.isAdvancing = false;
-			if ( context.reducedMotion ) {
-				context.paused = true;
-			}
+			context.paused = true;
 		},
 		hover( event ) {
 			if ( event.pointerType !== 'mouse' ) {
 				return;
 			}
+
 			const context = getContext();
 			if ( event.type === 'pointerenter' ) {
 				context.hoveredStage = context.index;
+				if ( context.hoveredStage === context.activeStage ) {
+					context.paused = true;
+				}
 			} else if ( context.hoveredStage === context.index ) {
 				context.hoveredStage = null;
+				context.paused = false;
 			}
 		},
 		focus( event ) {
