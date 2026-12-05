@@ -206,7 +206,7 @@
 
 									// wp will pull the media's alt text by default if not included in options array
 									if (!empty($media_alt)) {
-										$img_options['alt'] = esc_attr($media_alt);
+										$img_options['alt'] = $media_alt;
 									}
 
 									echo wp_get_attachment_image(
@@ -218,7 +218,7 @@
 									?>
 								<?php elseif ($media_type == 'video'): 
 									$src = wp_get_attachment_url($media_id);
-									$description = 
+									$media_description = 
 										!empty($media_alt) 
 											? esc_attr($media_alt) 
 											: wp_get_attachment_caption($media_id);
@@ -232,8 +232,8 @@
 										data-wp-bind--controls="!context.enhanced"
 										data-wp-bind--aria-hidden="state.videoHidden"
 										tabindex="-1"
-										<?php if (!empty($description)): ?>
-											aria-label="<?= esc_attr($description) ?>"
+										<?php if (!empty($media_description)): ?>
+											aria-label="<?= esc_attr($media_description) ?>"
 										<?php endif; ?>
 										preload="<?= $idx === 0 ? 'metadata' : 'none' ?>"
 									></video>
