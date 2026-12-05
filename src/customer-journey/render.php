@@ -197,31 +197,21 @@
 						<?php if (!empty($media_type)): ?>
 							<div class="customer-journey-tab__media" data-wp-watch="callbacks.syncVideo">
 								<?php if ($media_type == 'image'): 
-									$size = [640, 600];
-
-									$src = wp_get_attachment_image_src($media_id, $size);
-									$srcset = wp_get_attachment_image_srcset($media_id, $size);
-									$sizes = wp_get_attachment_image_sizes($media_id, $size);
-									$alt = 
-										get_post_meta($media_id, '_wp_attachment_image_alt', true) 
-										?: esc_html(wp_strip_all_tags(($label)));
+									echo wp_get_attachment_image(
+										$media_id, 
+										[640, 600], 
+										false, 
+										[
+											'loading' => $idx > 0 ? 'lazy' : 'eager'
+										]
+									);
 									?>
-										<img
-											alt="<?= $alt ?>" 
-											src="<?= $src[0] ?>"
-											srcset="<?= $srcset ?>" 
-											sizes="<?= $sizes ?>"
-											class="customer-journey__image"
-											width="<?= $src[1] ?>"
-											height="<?= $src[2] ?>"
-											loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>"
-											/>
 								<?php elseif ($media_type == 'video'): 
 									$src = wp_get_attachment_url($media_id);
 								?>
 									<video 
 										class="customer-journey__video" 
-										src="<?= $src ?>" 
+										src="<?= esc_url($src) ?>" 
 										muted 
 										loop 
 										playsinline
