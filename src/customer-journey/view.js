@@ -3,213 +3,244 @@ import {
 	getContext,
 	getElement,
 	withScope,
-} from '@wordpress/interactivity'
+} from '@wordpress/interactivity';
 
-function modifierHeld(event) {
-	return event.ctrlKey || event.shiftKey || event.altKey || event.metaKey
+function modifierHeld( event ) {
+	return event.ctrlKey || event.shiftKey || event.altKey || event.metaKey;
 }
 
-const { state } = store('seon/customer-journey', {
+const { state } = store( 'seon/customer-journey', {
 	state: {
 		get isActive() {
-			const context = getContext()
-			return context.index === context.activeStage
+			const context = getContext();
+			return context.index === context.activeStage;
 		},
 
 		get isCompleted() {
-			const context = getContext()
-			return context.index < context.activeStage
+			const context = getContext();
+			return context.index < context.activeStage;
 		},
 
 		get isUpcoming() {
-			const context = getContext()
-			return context.index > context.activeStage
+			const context = getContext();
+			return context.index > context.activeStage;
 		},
 
 		// only the active stage reads its description on focus
 		get describedBy() {
-			return state.isActive ? getContext().descriptionId : null
+			return state.isActive ? getContext().descriptionId : null;
 		},
 
 		get videoHidden() {
-			return getContext().enhanced ? 'true' : null
+			return getContext().enhanced ? 'true' : null;
 		},
 
 		get isHoldingActive() {
-			const context = getContext()
-			return context.hoveredStage === context.activeStage
+			const context = getContext();
+			return context.hoveredStage === context.activeStage;
 		},
 
 		get isAdvancing() {
-			const context = getContext()
+			const context = getContext();
 			return (
 				context.totalStages > 1 &&
 				context.inView &&
-				!context.paused &&
-				!context.focus &&
-				!state.isHoldingActive
-			)
+				! context.paused &&
+				! context.focus &&
+				! state.isHoldingActive
+			);
 		},
 
 		get shouldPlayVideo() {
-			const context = getContext()
+			const context = getContext();
 			return (
 				state.isActive &&
 				context.inView &&
-				!context.paused &&
-				!state.isHoldingActive
-			)
+				! context.paused &&
+				! state.isHoldingActive
+			);
 		},
 
 		get playPauseLabel() {
-			const context = getContext()
-			return context.paused ? state.labels.play : state.labels.pause
+			const context = getContext();
+			return context.paused ? state.labels.play : state.labels.pause;
 		},
 	},
 	actions: {
 		select() {
-			const context = getContext()
-			context.activeStage = context.index
-			context.hoveredStage = null
-			if (context.reducedMotion) context.paused = true
+			const context = getContext();
+			context.activeStage = context.index;
+			context.hoveredStage = null;
+			context.elapsed = 0;
+			context.isAdvancing = false;
+			if ( context.reducedMotion ) context.paused = true;
 		},
-		hover(event) {
-			if (event.pointerType !== 'mouse') return
-			const context = getContext()
-			if (event.type === 'pointerenter') {
-				context.hoveredStage = context.index
-			} else if (context.hoveredStage === context.index) {
-				context.hoveredStage = null
+		hover( event ) {
+			if ( event.pointerType !== 'mouse' ) return;
+			const context = getContext();
+			if ( event.type === 'pointerenter' ) {
+				context.hoveredStage = context.index;
+			} else if ( context.hoveredStage === context.index ) {
+				context.hoveredStage = null;
 			}
 		},
-		focus(event) {
-			const context = getContext()
-			if (event.type === 'focusin') {
-				if (event.target.matches(':focus-visible')) context.focus = true
-			} else if (!event.currentTarget.contains(event.relatedTarget)) {
-				context.focus = false
+		focus( event ) {
+			const context = getContext();
+			if ( event.type === 'focusin' ) {
+				if ( event.target.matches( '.customer-journey__play-button' ) )
+					context.focus = false;
+				else if ( event.target.matches( ':focus-visible' ) )
+					context.focus = true;
+			} else if (
+				! event.currentTarget.contains( event.relatedTarget )
+			) {
+				context.focus = false;
 			}
 		},
-		keydown(event) {
-			if (modifierHeld(event)) return // skip if user is holding a modifier key
+		keydown( event ) {
+			if ( modifierHeld( event ) ) return; // skip if user is holding a modifier key
 
 			const keys = {
 				ArrowDown: 1,
 				ArrowUp: -1,
 				Home: -Infinity,
 				End: Infinity,
-			}
+			};
 
-			if (!(event.key in keys)) return // skip if a key we don't care about was pressed
+			if ( ! ( event.key in keys ) ) return; // skip if a key we don't care about was pressed
 
-			const { totalStages } = getContext()
-			const t = event.target
+			const { totalStages } = getContext();
+			const t = event.target;
 
 			const toggles = [
 				...event.currentTarget.querySelectorAll(
 					'.customer-journey-tab__toggle'
 				),
-			]
+			];
 
-			if (toggles.indexOf(t) < 0) return
+			if ( toggles.indexOf( t ) < 0 ) return;
 
-			event.preventDefault()
+			event.preventDefault();
 
-			const idx = Number(t.dataset.stageIndex)
-			const dir = keys[event.key]
-			const nextStep = Math.max(0, Math.min(totalStages - 1, idx + dir))
+			const idx = Number( t.dataset.stageIndex );
+			const dir = keys[ event.key ];
+			const nextStep = Math.max(
+				0,
+				Math.min( totalStages - 1, idx + dir )
+			);
 
-			const next = toggles[nextStep]
+			const next = toggles[ nextStep ];
 			const description = document.getElementById(
-				next.id.replace(/-toggle$/, '-description')
-			)
+				next.id.replace( /-toggle$/, '-description' )
+			);
 
-			next.click()
-			// set before focus; the binding adds it a tick later and voiceover would read it twice
-			if (description?.textContent.trim()) {
-				next.setAttribute('aria-describedby', description.id)
-			}
-			next.focus()
+			next.focus();
 		},
 		togglePaused() {
-			const context = getContext()
-			context.paused = !context.paused
+			const context = getContext();
+			context.paused = ! context.paused;
 		},
 	},
 	callbacks: {
 		// css gates the accordion on this, so no-js gets every stage open
 		enhance() {
-			getContext().enhanced = true
+			getContext().enhanced = true;
 		},
 
 		// start paused if users prefer reduced motion
 		watchReducedMotion() {
-			const context = getContext()
+			const context = getContext();
 			const prefersReducedMotion = matchMedia(
 				'(prefers-reduced-motion: reduce)'
-			)
-			context.reducedMotion = prefersReducedMotion.matches
-			if (prefersReducedMotion.matches) context.paused = true
+			);
+			context.reducedMotion = prefersReducedMotion.matches;
+			if ( prefersReducedMotion.matches ) context.paused = true;
 
-			const onChange = withScope((e) => {
-				context.reducedMotion = e.matches
-				if (e.matches) context.paused = true
-			})
-			prefersReducedMotion.addEventListener('change', onChange)
+			const onChange = withScope( ( e ) => {
+				context.reducedMotion = e.matches;
+				if ( e.matches ) context.paused = true;
+			} );
+			prefersReducedMotion.addEventListener( 'change', onChange );
 
 			// clean up
 			return () =>
-				prefersReducedMotion.removeEventListener('change', onChange)
+				prefersReducedMotion.removeEventListener( 'change', onChange );
 		},
 
 		// only autoplay while the section is meaningfully on screen
 		watchInView() {
-			const context = getContext()
-			const { ref } = getElement()
+			const context = getContext();
+			const { ref } = getElement();
 
 			const observer = new IntersectionObserver(
-				withScope(([entry]) => {
-					context.inView = entry.isIntersecting
-				}),
+				withScope( ( [ entry ] ) => {
+					context.inView = entry.isIntersecting;
+				} ),
 				{ rootMargin: '-25% 0px' } // must reach the middle half of the viewport
-			)
-			observer.observe(ref)
+			);
+			observer.observe( ref );
 
-			return () => observer.disconnect()
+			return () => observer.disconnect();
 		},
 
 		syncVideo() {
-			const shouldPlay = state.shouldPlayVideo
-			const { ref } = getElement()
-			const video = ref.querySelector('video')
+			const shouldPlay = state.shouldPlayVideo;
+			const { ref } = getElement();
+			const video = ref.querySelector( 'video' );
 
-			if (!video) return // don't try and run if there's no video
+			if ( ! video ) return; // don't try and run if there's no video
 
-			if (shouldPlay) {
-				video.play().catch(() => {}) // discard errors
+			if ( shouldPlay ) {
+				video.play().catch( () => {} ); // discard errors
 			} else {
-				video.pause()
+				video.pause();
 				// rewind when step closes
-				if (!state.isActive) video.currentTime = 0
+				if ( ! state.isActive ) video.currentTime = 0;
 			}
 		},
 
 		startAutoplay() {
-			const context = getContext()
-			const advancing = state.isAdvancing
-			const current = context.activeStage
+			const context = getContext();
 
-			if (!advancing) return
+			if ( ! state.isAdvancing ) return;
 
-			const timer = setTimeout(
-				withScope(() => {
-					context.activeStage = (current + 1) % context.totalStages
-				}),
-				context.interval * 1000
-			)
+			let stopped = false;
+			let frame;
+			let last;
 
-			// cleanup
-			return () => clearTimeout(timer)
+			const tick = withScope( ( now ) => {
+				if ( stopped ) return;
+
+				// cap the delta so returning from a background tab doesn't skip ahead
+				if ( last ) context.elapsed += Math.min( now - last, 100 );
+				last = now;
+
+				if ( context.elapsed >= context.interval * 1000 ) {
+					context.elapsed = 0;
+					context.activeStage =
+						( context.activeStage + 1 ) % context.totalStages;
+				}
+
+				frame = requestAnimationFrame( tick );
+			} );
+
+			frame = requestAnimationFrame( tick );
+
+			// cleanup, also runs when activeStage changes and this watch restarts
+			return () => {
+				stopped = true;
+				cancelAnimationFrame( frame );
+			};
+		},
+
+		syncProgress() {
+			const context = getContext();
+			const { ref } = getElement();
+			const progress = Math.min(
+				1,
+				context.elapsed / ( context.interval * 1000 )
+			);
+			ref.style.setProperty( '--cj-progress', `${ progress * 100 }%` );
 		},
 	},
-})
+} );
