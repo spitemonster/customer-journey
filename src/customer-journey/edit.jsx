@@ -31,23 +31,28 @@ export default function Edit({ attributes, setAttributes }) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title="Autoplay Controls">
+				<PanelBody title={__('Autoplay Controls', 'seon')}>
 					<ToggleControl
-						label="Autoplay"
-						help="Visitors can always play or pause with the button. Reduced-motion users always start paused."
+						label={__('Autoplay', 'seon')}
+						help={__(
+							'Reduced-motion users always start paused.',
+							'seon'
+						)}
 						checked={autoplay}
 						onChange={(ap) => setAttributes({ autoplay: ap })}
 					/>
-					<RangeControl
-						label="Autoplay Interval"
-						min={1}
-						max={10}
-						step={0.5}
-						value={autoplayInterval}
-						onChange={(interval) =>
-							setAttributes({ autoplayInterval: interval })
-						}
-					/>
+					{autoplay && (
+						<RangeControl
+							label={__('Autoplay Interval (seconds)', 'seon')}
+							min={1}
+							max={10}
+							step={0.5}
+							value={autoplayInterval}
+							onChange={(interval) =>
+								setAttributes({ autoplayInterval: interval })
+							}
+						/>
+					)}
 				</PanelBody>
 			</InspectorControls>
 			<BlockControls group="block">
