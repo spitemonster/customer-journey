@@ -20,6 +20,8 @@
 
 	if (empty($filtered_stages)) return; // skip if none of the stages are valid
 
+	$filtered_stages = array_slice($filtered_stages, 0, 6); // matches editor max
+
 	$heading = trim($attributes["heading"] ?? "");
 	$heading_level = $attributes["headingLevel"] ?? 2;
 	$heading_level = max(2, min(4, absint($heading_level))); // clamp heading level
@@ -54,6 +56,9 @@
 		'paused' => ! $autoplay,
 		'focus' => false,
 		'hoveredStage' => null,
+		'inView' => false,
+		'enhanced' => false,
+		'elapsed' => 0,
 	];
 
 	// labels for play/pause button which controls all motion
@@ -68,23 +73,45 @@
 			$context = wp_interactivity_get_context();
 			return $context['index'] === $context['activeStage'];
 		},
-
 		'isAdvancing' => function () {
 			$context = wp_interactivity_get_context();
-			return $context['totalStages'] > 1 && ! $context['paused'];
+			return $context['totalStages'] > 1 && ! $context['paused'] && $context['inView'];
 		},
 
 		'playPauseLabel' => function () use ($labels) {
 			$context = wp_interactivity_get_context();
 			return $context['paused'] ? $labels['play'] : $labels['pause'];
 		},
+		'isUpcoming' => function() {
+			$context = wp_interactivity_get_context();
+			return $context['activeStage'] < $context['index'];
+		},
+		'isCompleted' => function() {
+			$context = wp_interactivity_get_context();
+			return $context['activeStage'] > $context['index'];
+		},
+		'describedBy' => function() {
+			$context = wp_interactivity_get_context();
+			return $context['index'] === $context['activeStage'] ? $context['descriptionId'] : null;
+		},
+		'videoTabIndex' => function() {
+			return null;
+		},
+		'videoHidden' => function() {
+			return null;
+		},
 	]);
 ?>
 
 <section 
 	<?= get_block_wrapper_attributes($wrapper_attributes); ?>
-	<?= wp_interactivity_data_wp_context($interactivity_context) ?> data-wp-class--is-advancing="state.isAdvancing"
+	<?= wp_interactivity_data_wp_context($interactivity_context) ?> 
+	data-wp-class--is-advancing="state.isAdvancing"
 	data-wp-watch--autoplay="callbacks.startAutoplay" data-wp-init--motion="callbacks.watchReducedMotion"
+	data-wp-watch--progress="callbacks.syncProgress"
+	data-wp-init--in-view="callbacks.watchInView"
+	data-wp-init--enhance="callbacks.enhance"
+	data-wp-class--is-enhanced="context.enhanced"
 	data-wp-on--focusin="actions.focus"
 	data-wp-on--focusout="actions.focus"
 	data-wp-on--keydown="actions.keydown"
@@ -107,7 +134,7 @@
 	</div>
 
 	<div class="customer-journey__body">
-		<ol class="customer-journey__stages">
+		<ol class="customer-journey__stages" role="list">
 			<?php foreach ($filtered_stages as $idx => $stage):
 				$stage_attributes = $stage->attributes;
 				$stage_id = wp_unique_id($inst_id . '-' . $idx . '-');
@@ -119,31 +146,13 @@
 				$media_html = '';
 
 				if ($media_id) {
-					$media_type = (string) get_post_mime_type($media_id);
+					$mime = (string) get_post_mime_type($media_id);
 
-					if (strpos($media_type, 'image/') === 0) {
+					if (str_contains($mime, 'image')) {
 						$media_type = 'image';
-						$media_html = wp_get_attachment_image($media_id, 'large', false, [
-							'class' => 'customer-journey__image',
-							'loading' => 0 === $idx ? 'eager' : 'lazy',
-						]);
-					} elseif (strpos($media_type, 'video/') === 0) {
-						$src = wp_get_attachment_url($media_id);
-						if ($src) {
-							$media_type = 'video';
-							$has_video = true;
-							$media_html = sprintf(
-								'<video 
-									class="customer-journey__video" 
-									src="%s" 
-									muted 
-									loop 
-									playsinline 
-									preload="metadata"
-									></video>',
-								esc_url($src)
-							);
-						}
+					} elseif (str_contains($mime, 'video')) {
+						$media_type = 'video';
+						$has_video = true;
 					}
 				}
 
@@ -154,9 +163,10 @@
 					data-wp-class--is-completed="state.isCompleted"
 					data-wp-on--pointerenter="actions.hover"
 					data-wp-on--pointerleave="actions.hover"
-					<?php echo wp_interactivity_data_wp_context(
-						['index' => $idx]
-					); ?>
+					<?php echo wp_interactivity_data_wp_context([
+						'index' => $idx,
+						'descriptionId' => !empty($description) ? $stage_id . '-description' : null,
+					]); ?>
 					>
 
 					<button 
@@ -166,11 +176,12 @@
 						aria-controls="<?= esc_attr($stage_id . '-content') ?>" 
 						data-wp-on--click="actions.select"
 						data-wp-bind--aria-expanded="state.isActive"
+						data-wp-bind--aria-describedby="state.describedBy"
 						data-stage-index="<?= $idx; ?>"
 						>
 
 						<span class="customer-journey-tab__marker">
-							<span class="tab-marker-count">
+							<span class="tab-marker-count" aria-hidden="true">
 								<?= esc_html($idx + 1) ?>
 							</span>
 						</span>
@@ -179,16 +190,52 @@
 						</span>
 					</button>
 
-					<figure id="<?= esc_attr($stage_id . '-content') ?>" class="customer-journey-tab__content">
-						<figcaption class="customer-journey-tab__description">
+					<div id="<?= esc_attr($stage_id . '-content') ?>" class="customer-journey-tab__content">
+						<div id="<?= esc_attr($stage_id . '-description') ?>" class="customer-journey-tab__description">
 							<?php echo wp_kses_post($description); ?>
-						</figcaption>
-						<?php if (!empty($media_html)): ?>
+						</div>
+						<?php if (!empty($media_type)): ?>
 							<div class="customer-journey-tab__media" data-wp-watch="callbacks.syncVideo">
-								<?= $media_html; ?>
+								<?php if ($media_type == 'image'): 
+									$size = [640, 600];
+
+									$src = wp_get_attachment_image_src($media_id, $size);
+									$srcset = wp_get_attachment_image_srcset($media_id, $size);
+									$sizes = wp_get_attachment_image_sizes($media_id, $size);
+									$alt = 
+										get_post_meta($media_id, '_wp_attachment_image_alt', true) 
+										?: esc_html(wp_strip_all_tags(($label)));
+									?>
+										<img
+											alt="<?= $alt ?>" 
+											src="<?= $src[0] ?>"
+											srcset="<?= $srcset ?>" 
+											sizes="<?= $sizes ?>"
+											class="customer-journey__image"
+											width="<?= $src[1] ?>"
+											height="<?= $src[2] ?>"
+											loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>"
+											/>
+								<?php elseif ($media_type == 'video'): 
+									$src = wp_get_attachment_url($media_id);
+								?>
+									<video 
+										class="customer-journey__video" 
+										src="<?= $src ?>" 
+										muted 
+										loop 
+										playsinline
+										data-wp-bind--controls="!context.enhanced"
+										data-wp-bind--aria-hidden="state.videoHidden"
+										tabindex="-1"
+										preload="<?= $idx === 0 ? 'metadata' : 'none' ?>"
+									></video>
+								<?php else: ?>
+									<?php wp_die('how did i get here?'); ?>
+								<?php endif; ?>
 							</div>
 						<?php endif; ?>
-					</figure>
+					</div>
 				</li>
 			<?php endforeach; ?>
 		</ol>
