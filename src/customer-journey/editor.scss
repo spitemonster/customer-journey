@@ -1,9 +1,8 @@
-/**
- * The following styles get applied inside the editor only.
- *
- * Replace them with your own styles or remove the file completely.
- */
-
-.wp-block-seon-seon-customer-journey {
-	border: 1px dotted #f00;
+@media (min-width: 960px) {
+	.editor-styles-wrapper .customer-journey .customer-journey-tab .customer-journey-tab__media {
+		top: auto;
+		right: auto;
+		left: calc(100cqi - var(--cj-media-width));
+		width: var(--cj-media-width);
+	}
 }
