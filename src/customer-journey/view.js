@@ -137,6 +137,11 @@ const { state } = store('seon/customer-journey', {
 		},
 	},
 	callbacks: {
+		// css gates the accordion on this, so no-js gets every stage open
+		enhance() {
+			getContext().enhanced = true
+		},
+
 		// start paused if users prefer reduced motion
 		watchReducedMotion() {
 			const context = getContext()
