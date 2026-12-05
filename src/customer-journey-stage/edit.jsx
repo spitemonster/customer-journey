@@ -93,25 +93,60 @@ export default function Edit({ attributes, setAttributes }) {
 				</PanelBody>
 			</InspectorControls>
 
-			<div {...useBlockProps({ className: 'customer-journey-tab' })}>
-				<RichText
-					tagName="div"
-					className="customer-journey__label"
-					value={label}
-					onChange={(value) => setAttributes({ label: value })}
-					placeholder={__('Stage label', 'seon')}
-					allowedFormats={[]}
-					disableLineBreaks
-				/>
-				<RichText
-					tagName="p"
-					className="customer-journey-tab__description"
-					value={description}
-					onChange={(value) => setAttributes({ description: value })}
-					placeholder={__('Describe this stage…', 'seon')}
-					allowedFormats={['core/bold', 'core/italic', 'core/link']}
-				/>
-			</div>
+			<li {...blockProps}>
+				<div className="customer-journey-tab__toggle">
+					<span className="customer-journey-tab__marker">
+						<span className="tab-marker-count">
+							{order.indexOf(clientId) + 1}
+						</span>
+					</span>
+					<RichText
+						tagName="span"
+						className="customer-journey-tab__label"
+						value={label}
+						onChange={(value) => setAttributes({ label: value })}
+						placeholder={__('Stage label', 'seon')}
+						allowedFormats={[]}
+						disableLineBreaks
+					/>
+				</div>
+				<div className="customer-journey-tab__content">
+					<RichText
+						tagName="div"
+						className="customer-journey-tab__description"
+						value={description}
+						onChange={(value) =>
+							setAttributes({ description: value })
+						}
+						placeholder={__('Describe this stage…', 'seon')}
+						allowedFormats={[
+							'core/bold',
+							'core/italic',
+							'core/link',
+						]}
+					/>
+					{mediaUrl && (
+						<div className="customer-journey-tab__media">
+							{mediaType === 'video' ? (
+								<video
+									className="customer-journey__video"
+									src={mediaUrl}
+									muted
+									loop
+									playsInline
+									preload="metadata"
+								/>
+							) : (
+								<img
+									className="customer-journey__image"
+									src={mediaUrl}
+									alt=""
+								/>
+							)}
+						</div>
+					)}
+				</div>
+			</li>
 		</>
 	)
 }

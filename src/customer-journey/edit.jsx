@@ -81,7 +81,9 @@ export default function Edit({ attributes, setAttributes }) {
 						placeholder={__('Section Intro', 'seon')}
 					/>
 				</div>
-				<div {...innerBlocksProps} />
+				<div className="customer-journey__body">
+					<ol {...innerBlocksProps} />
+				</div>
 			</section>
 		</>
 	)
