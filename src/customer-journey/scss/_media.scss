@@ -1,0 +1,34 @@
+@use 'variables';
+
+.customer-journey-tab__media {
+	position: relative;
+
+	display: block;
+	aspect-ratio: var(--cj-media-ratio);
+	width: 100%;
+	height: auto;
+
+	border-radius: 1rem;
+	overflow: clip;
+
+	img,
+	video {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: block;
+		height: 100%;
+		width: 100%;
+
+		object-fit: contain;
+		object-position: center center;
+	}
+
+	@media (min-width: variables.$viewport_min_width) and (scripting: enabled) {
+		position: absolute;
+		top: var(--cj-body-padding);
+		right: var(--cj-body-padding);
+
+		max-width: var(--cj-media-width);
+	}
+}

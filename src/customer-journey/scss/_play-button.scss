@@ -1,0 +1,64 @@
+// play button that hovers over media on desktop
+.customer-journey__play-button {
+	// disable if interactivity is not setup
+	&:not(.is-enhanced .customer-journey__play-button) {
+		display: none;
+	}
+
+	position: absolute;
+	top: 0;
+	right: 0;
+
+	display: grid;
+	place-items: center;
+	align-items: center;
+	height: 2.5rem;
+	width: 2.5rem;
+
+	background: color-mix(in srgb, var(--cj-fg-dark) 60%, transparent);
+
+	border: none;
+	border-radius: 50%;
+
+	z-index: 5;
+
+	svg {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translateX(-50%) translateY(-50%);
+	}
+
+	&.is-paused {
+		svg.pause {
+			visibility: hidden;
+		}
+
+		svg.play {
+			visibility: visible;
+		}
+	}
+
+	&:not(.is-paused) {
+		svg.pause {
+			visibility: visible;
+		}
+
+		svg.play {
+			visibility: hidden;
+		}
+	}
+
+	&__text {
+		display: block;
+		height: 1.5rem;
+		width: 1.5rem;
+		text-align: center;
+	}
+
+	@media (min-width: 60rem) {
+		top: unset;
+		bottom: calc(var(--cj-body-padding) + 1rem);
+		right: calc(var(--cj-body-padding) + 1rem);
+	}
+}
