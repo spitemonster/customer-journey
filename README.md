@@ -8,18 +8,26 @@ download this repo, unzip and add to your site's plugins directory. no build ste
 
 Upon activation, adds Customer Journey and Customer Journey Stage blocks to the block library. Stage blocks may only be added as children of the Customer Journey block. The Customer Journey block contains inline Heading and Intro fields and has a Default and an Inverse block style and makes text, heading and background colors available to override style defaults.
 
-# Development
+## Development
 
 run `npm install` and `composer install` in the plugin directory to get packages installed
+
+## Testing
+
+find tests in the `/specs` directory. as it stands there is only a set of playwright tests.
+
+from the plugin directory:
+
+1. run `npm run wp-env start` or `wp-env start` if you have it installed globally
+2. run `npm run test:playwright` to run tests or `npm run test:playwright:debug` to debug tests
+
+---
+
+# Notes
 
 ## AI Use
 
 I utilized Claude Code for rubber ducking (I was a little rusty with the Interactivity API), learning, reviewing and limited example code generation, specifically regarding keyboard handling, animations, editor tweaks and tests. No styles were generated.
-
-## Notes
-
-- copied theme.json from seon.io to spare myself the trouble of copying colors and spacing
-- scaffolded plugin with @wordpress/create-block
 
 ## Performance
 
