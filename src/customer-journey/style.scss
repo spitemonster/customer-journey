@@ -2,6 +2,18 @@
 @use "scss/play-button";
 @use "scss/customer-journey-tab";
 
+@property --cj-progress {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 0%;
+}
+
+@keyframes cj-progress {
+	to {
+		--cj-progress: 100%;
+	}
+}
+
 // main block
 .customer-journey {
 	interpolate-size: allow-keywords;

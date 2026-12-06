@@ -26,38 +26,42 @@ const { state } = store( 'seon/customer-journey', {
 			return context.index > context.activeStage;
 		},
 
-		get shouldHold() {
+		get isHeld() {
 			const context = getContext();
 			return context.hoveredStage === context.activeStage;
+		},
+
+		get isPaused() {
+			return getContext().paused || state.isHeld;
 		},
 
 		get isAdvancing() {
 			const context = getContext();
 			return (
-				context.totalStages > 1 &&
-				context.inView &&
-				! context.paused &&
-				! context.focus &&
-				! context.shouldHold
+				context.totalStages > 1 && context.inView && ! state.isPaused
 			);
 		},
 
 		get shouldPlayVideo() {
 			const context = getContext();
-			return state.isActive && context.inView && ! context.paused;
+			return state.isActive && context.inView && ! state.isPaused;
 		},
 
 		get playPauseLabel() {
-			const context = getContext();
-			return context.paused ? state.labels.play : state.labels.pause;
+			return state.isPaused ? state.labels.play : state.labels.pause;
 		},
 	},
 	actions: {
 		select() {
 			const context = getContext();
 			context.activeStage = context.index;
-			context.hoveredStage = null;
-			context.elapsed = 0;
+			if ( context.activeStage !== context.hoveredStage ) {
+				context.hoveredStage = null;
+			}
+
+			if ( ! context.reducedMotion ) {
+				context.paused = false;
+			}
 		},
 		hover( event ) {
 			if ( event.pointerType !== 'mouse' ) {
@@ -65,30 +69,25 @@ const { state } = store( 'seon/customer-journey', {
 			}
 
 			const context = getContext();
+
 			if ( event.type === 'pointerenter' ) {
 				context.hoveredStage = context.index;
-				if ( context.hoveredStage === context.activeStage ) {
-					context.paused = true;
-				}
 			} else if ( context.hoveredStage === context.index ) {
 				context.hoveredStage = null;
-				context.paused = false;
 			}
 		},
 		focus( event ) {
 			const context = getContext();
-			if ( event.type === 'focusin' ) {
-				if (
-					event.target.matches( '.customer-journey__play-button' )
-				) {
-					context.focus = false;
-				} else if ( event.target.matches( ':focus-visible' ) ) {
-					context.focus = true;
+
+			if ( event.type === 'focus' ) {
+				if ( event.target.matches( ':focus-visible' ) ) {
+					context.focusedStage = context.index;
 				}
-			} else if (
-				! event.currentTarget.contains( event.relatedTarget )
-			) {
-				context.focus = false;
+				return;
+			}
+
+			if ( context.focusedStage === context.index ) {
+				context.focusedStage = null;
 			}
 		},
 		keydown( event ) {
@@ -136,6 +135,15 @@ const { state } = store( 'seon/customer-journey', {
 		togglePaused() {
 			const context = getContext();
 			context.paused = ! context.paused;
+		},
+		advance( event ) {
+			if ( event.animationName !== 'cj-progress' ) {
+				return;
+			}
+
+			const context = getContext();
+			context.activeStage =
+				( context.activeStage + 1 ) % context.totalStages;
 		},
 	},
 	callbacks: {
@@ -185,73 +193,24 @@ const { state } = store( 'seon/customer-journey', {
 		},
 
 		syncVideo() {
-			const shouldPlay = state.shouldPlayVideo;
 			const { ref } = getElement();
 			const video = ref.querySelector( 'video' );
 
-			// don't try and run if there's no video
 			if ( ! video ) {
 				return;
 			}
 
-			if ( shouldPlay ) {
-				video.currentTime = 0;
+			if ( state.shouldPlayVideo ) {
 				video.play().catch( () => {} ); // discard errors
-			} else {
-				video.pause();
-				// rewind when step closes
-				if ( ! state.isActive ) {
-				}
-			}
-		},
-
-		startAutoplay() {
-			if ( ! state.isAdvancing ) {
 				return;
 			}
 
-			const context = getContext();
-			let stopped = false;
-			let frame;
-			let last;
+			video.pause();
 
-			const tick = withScope( ( now ) => {
-				if ( stopped ) {
-					return;
-				}
-
-				// cap the delta so returning from a background tab doesn't skip ahead
-				if ( last ) {
-					context.elapsed += Math.min( now - last, 100 );
-				}
-				last = now;
-
-				if ( context.elapsed >= context.interval * 1000 ) {
-					context.elapsed = 0;
-					context.activeStage =
-						( context.activeStage + 1 ) % context.totalStages;
-				}
-
-				frame = requestAnimationFrame( tick );
-			} );
-
-			frame = requestAnimationFrame( tick );
-
-			// cleanup, also runs when activeStage changes and this watch restarts
-			return () => {
-				stopped = true;
-				cancelAnimationFrame( frame );
-			};
-		},
-
-		syncProgress() {
-			const context = getContext();
-			const { ref } = getElement();
-			const progress = Math.min(
-				1,
-				context.elapsed / ( context.interval * 1000 )
-			);
-			ref.style.setProperty( '--cj-progress', `${ progress * 100 }%` );
+			// only rewind when the stage closes, not when it's held/paused
+			if ( ! state.isActive ) {
+				video.currentTime = 0;
+			}
 		},
 	},
 } );

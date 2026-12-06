@@ -13,6 +13,7 @@
 	transition:
 		padding var(--cj-global-transition),
 		grid-template-rows var(--cj-global-transition);
+	outline-color: var(--cj-foreground);
 
 	// line
 	&:not(:last-of-type)::before {
@@ -36,6 +37,8 @@
 	}
 
 	&.is-active {
+		outline-color: var(--cj-accent) !important;
+
 		&::before {
 			background: linear-gradient(
 				var(--cj-accent) var(--cj-progress, 0%),
@@ -44,6 +47,14 @@
 			margin-block-end: calc(
 				-1 * (var(--cj-stage-padding) + var(--cj-marker-lg) / 2)
 			);
+		}
+
+		&:is(.is-enhanced .customer-journey-tab) {
+			animation: cj-progress var(--cj-interval, 5s) linear forwards paused;
+		}
+
+		&:is(.is-advancing .customer-journey-tab) {
+			animation-play-state: running;
 		}
 	}
 
@@ -88,14 +99,14 @@
 	cursor: pointer;
 	min-height: var(--cj-marker-lg);
 
+	outline: none;
+
 	&:focus-visible {
-		outline: 2px solid var(--cj-heading);
+		outline: 2px solid var(--cj-subtitle);
 	}
 
-	&:is(.is-style-inverse .customer-journey-tab__toggle) {
-		&:focus-visible {
-			outline-color: var(--cj-accent);
-		}
+	&:is(.is-active .customer-journey-tab__toggle) {
+		outline-color: var(--cj-accent);
 	}
 }
 
