@@ -7,7 +7,7 @@
 		}
 
 		.customer-journey-tab__media {
-			top: auto;
+			top: 0;
 			right: auto;
 			left: calc(100cqi - var(--cj-media-width));
 			width: var(--cj-media-width);
@@ -15,7 +15,7 @@
 
 		.customer-journey__body {
 			.block-editor-block-list__layout .block-editor-block-list__block {
-				position: static;
+				position: static !important;
 			}
 		}
 	}
