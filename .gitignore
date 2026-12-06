@@ -31,3 +31,5 @@ node_modules/
 
 # Composer
 vendor/
+
+.DS_Store

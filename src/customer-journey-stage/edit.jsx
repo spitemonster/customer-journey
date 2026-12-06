@@ -68,7 +68,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		} );
 
 	const onRemoveMedia = () =>
-		setAttributes( { mediaId: 0, mediaType: '', mediaUrl: '' } );
+		setAttributes( {
+			mediaId: 0,
+			mediaType: '',
+			mediaUrl: '',
+			mediaAlt: '',
+		} );
 
 	return (
 		<>
@@ -147,7 +152,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<PanelRow>
 						<TextControl
 							value={ mediaAlt }
-							label="Media Alt Text"
+							label={ __( 'Media Alt Text', 'seon' ) }
 							help="Leave empty to use the selected media's alt or short description field."
 							onChange={ ( alt ) =>
 								setAttributes( { mediaAlt: alt } )
