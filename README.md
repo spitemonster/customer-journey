@@ -80,7 +80,7 @@ This kind of block is a prime use case for the Interactivity API: many component
 
 ## Next Steps
 
-Heading into production, I would want to get it merged into a staging environment and into a real context and ensure it performs in a live environment and used by people who did not build it.
+Heading into production, I would want to get it merged into a staging environment and into a real context and ensure it performs in a live environment and used by people who did not build it. I also have a couple of open items that could use some feedback if this were about to go into production, namely the lack of posters for the videos causes prefers reduced motion visitors not to see anything in the right column after the first tab.
 
 ## Handling Block Deprecations
 
