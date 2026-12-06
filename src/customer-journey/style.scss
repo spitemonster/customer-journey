@@ -113,16 +113,20 @@
 		);
 
 		display: grid;
-		grid-template-columns: var(--cj-content-col-width) min(100%, 40rem);
+
 		justify-content: space-between;
 		column-gap: var(--cj-gap-lg);
 		place-items: center;
 
-		// reserve media height
-		&::after {
-			content: "";
-			grid-area: 1 / 2;
-			height: calc(var(--cj-media-width) / (var(--cj-media-ratio)));
+		@media (scripting: enabled) {
+			grid-template-columns: var(--cj-content-col-width) min(100%, 40rem);
+
+			// reserve media height
+			&::after {
+				content: "";
+				grid-area: 1 / 2;
+				height: calc(var(--cj-media-width) / (var(--cj-media-ratio)));
+			}
 		}
 	}
 }
