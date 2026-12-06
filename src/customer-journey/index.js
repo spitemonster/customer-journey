@@ -17,6 +17,64 @@ registerBlockType( metadata.name, {
 			<path d="M6.57 13.41c-.373 0-.741-.066-1.093-.195l.407-1.105c.221.081.451.122.686.122.26 0 .514-.05.754-.148l.447 1.09c-.382.157-.786.236-1.201.236zm8.67-.783l-1.659-.945.583-1.024 1.66.945-.584 1.024zm-6.455-.02l-.605-1.011 1.639-.981.605 1.011-1.639.981zm3.918-1.408c-.243-.101-.5-.153-.764-.153-.23 0-.457.04-.674.119l-.401-1.108c.346-.125.708-.188 1.075-.189.42 0 .83.082 1.217.244l-.453 1.087zm-8.734-.163c-.535 0-.969.433-.969.968 0 .535.434.968.969.968.535 0 .969-.434.969-.968-.001-.535-.434-.968-.969-.968zm13.576-7.036l-5.545-4-5.545 4-6.455-4v20l6.455 4 5.545-4 5.545 4 6.455-4v-20l-6.455 4zm4.455 14.887l-4 2.479v-4.366h-1v4.141l-4-2.885v-4.256h-2v4.255l-4 2.885v-5.14h-1v5.365l-4-2.479v-15.294l4 2.479v2.929h1v-2.927l4-2.886v3.813h2v-3.813l4 2.886v1.927h1v-1.929l4-2.479v15.295zm-1.328-4.871l-1.296-1.274 1.273-1.293-.708-.702-1.272 1.295-1.294-1.272-.703.702 1.296 1.276-1.273 1.296.703.703 1.277-1.298 1.295 1.275.702-.708z" />
 		</svg>
 	),
+	variations: [
+		{
+			name: 'igaming',
+			title: 'Customer Journey - iGaming',
+			attributes: {
+				heading: 'Protect Every Step of the Player Journey',
+				intro: 'Fraud doesn’t stop at onboarding and neither should your defenses. Get continuous protection from sign-up to withdrawal that reduces risk, protects revenue and keeps the player experience seamless.',
+			},
+			innerBlocks: [
+				{
+					name: 'seon/customer-journey-stage',
+					attributes: {
+						label: 'Registration',
+						description:
+							'Screen out bonus abusers and fraudsters before they reach KYC.',
+						mediaUrl: 'hhttps://placehold.co/320x300',
+					},
+				},
+				{
+					name: 'seon/customer-journey-stage',
+					attributes: {
+						label: 'KYC',
+						description:
+							'Verify identity and screen for sanctions to stay compliant.',
+						mediaUrl: 'hhttps://placehold.co/320x300',
+					},
+				},
+				{
+					name: 'seon/customer-journey-stage',
+					attributes: {
+						label: 'Login',
+						description:
+							'Prevent account takeovers and unauthorized account changes.',
+						mediaUrl: 'hhttps://placehold.co/320x300',
+					},
+				},
+				{
+					name: 'seon/customer-journey-stage',
+					attributes: {
+						label: 'Deposit',
+						description:
+							'Flag suspicious payment methods and stolen cards at every deposit.',
+						mediaUrl: 'hhttps://placehold.co/320x300',
+					},
+				},
+				{
+					name: 'seon/customer-journey-stage',
+					attributes: {
+						label: 'Withdrawal',
+						description:
+							'Intercept fraudulent withdrawals and money laundering before payout.',
+						mediaUrl: 'hhttps://placehold.co/320x300',
+					},
+				},
+			],
+			viewportWidth: 1200,
+		},
+	],
 	edit: Edit,
 	save: () => <InnerBlocks.Content />,
 } );
