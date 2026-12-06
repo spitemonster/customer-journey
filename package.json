@@ -19,8 +19,8 @@
 		"format:js": "wp-scripts lint-js src --fix",
 		"lint": "npm run lint:php && npm run lint:js && npm run lint:css",
 		"wp-env": "wp-env",
-		"test:run": "wp-scripts test-playwright",
-		"test:debug": "wp-scripts test-playwright --debug"
+		"test:playwright": "wp-scripts test-playwright",
+		"test:playwright:debug": "wp-scripts test-playwright --debug"
 	},
 	"dependencies": {
 		"@wordpress/block-editor": "latest",
