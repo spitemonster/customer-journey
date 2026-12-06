@@ -152,6 +152,41 @@ wp_interactivity_state(
 	</div>
 
 	<div class="customer-journey__body">
+
+		<?php if ( count( $filtered_stages ) > 1 || $has_video ) : ?>
+			<button
+				type="button"
+				id="<?php echo esc_attr( $inst_id . '_play-button' ); ?>"
+				class="customer-journey__play-button"
+				data-wp-class--is-paused="context.paused"
+				data-wp-on--click="actions.togglePaused"
+				data-wp-bind--aria-label="state.playPauseLabel"
+				>
+				<span class="customer-journey__play-button__text">
+					<svg
+						class="play"
+						xmlns="http://www.w3.org/2000/svg"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="white"
+						aria-hidden="true">
+							<path d="M5 3.1v9.8a.9.9 0 0 0 1.4.75l7.3-4.9a.9.9 0 0 0 0-1.5L6.4 2.35A.9.9 0 0 0 5 3.1Z"></path>
+					</svg>
+					<svg
+						class="pause"
+						xmlns="http://www.w3.org/2000/svg"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="white"
+						aria-hidden="true">
+							<rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect>
+							<rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect>
+					</svg>
+				</span>
+			</button>
+		<?php endif; ?>
 		<ol class="customer-journey__stages" role="list">
 			<?php
 			foreach ( $filtered_stages as $idx => $stage ) :
@@ -268,39 +303,5 @@ wp_interactivity_state(
 				</li>
 			<?php endforeach; ?>
 		</ol>
-		<?php if ( count( $filtered_stages ) > 1 || $has_video ) : ?>
-			<button
-				type="button"
-				id="<?php echo esc_attr( $inst_id . '_play-button' ); ?>"
-				class="customer-journey__play-button"
-				data-wp-class--is-paused="context.paused"
-				data-wp-on--click="actions.togglePaused"
-				data-wp-bind--aria-label="state.playPauseLabel"
-				>
-				<span class="customer-journey__play-button__text">
-					<svg
-						class="play"
-						xmlns="http://www.w3.org/2000/svg"
-						width="16"
-						height="16"
-						viewBox="0 0 16 16"
-						fill="white"
-						aria-hidden="true">
-							<path d="M5 3.1v9.8a.9.9 0 0 0 1.4.75l7.3-4.9a.9.9 0 0 0 0-1.5L6.4 2.35A.9.9 0 0 0 5 3.1Z"></path>
-					</svg>
-					<svg
-						class="pause"
-						xmlns="http://www.w3.org/2000/svg"
-						width="16"
-						height="16"
-						viewBox="0 0 16 16"
-						fill="white"
-						aria-hidden="true">
-							<rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect>
-							<rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect>
-					</svg>
-				</span>
-			</button>
-		<?php endif; ?>
 	</div>
 </section>
