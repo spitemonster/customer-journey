@@ -1,14 +1,1 @@
-/*!*********************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/customer-journey/editor.scss ***!
-  \*********************************************************************************************************************************************************************************************************************************************************/
-@media (min-width: 60rem) {
-  .editor-styles-wrapper .customer-journey__stages > * {
-    margin-block-start: 0;
-  }
-  .editor-styles-wrapper .customer-journey-tab__media {
-    top: auto;
-    left: auto;
-    right: calc(100cqi - var(--cj-media-width));
-    width: var(--cj-media-width);
-  }
-}
+@media(min-width:60rem){.editor-styles-wrapper .customer-journey__stages>*{margin-block-start:0}.editor-styles-wrapper .customer-journey-tab__media{right:calc(100cqi - var(--cj-media-width));left:auto;top:auto;width:var(--cj-media-width)}}

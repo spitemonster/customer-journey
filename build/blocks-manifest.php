@@ -11,7 +11,37 @@ return array(
 		'icon' => 'groups',
 		'description' => 'Display a list of Customer Journey Stage blocks.',
 		'example' => array(
-			
+			'attributes' => array(
+				'heading' => 'Lorem Ipsum',
+				'intro' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'
+			),
+			'innerBlocks' => array(
+				array(
+					'name' => 'seon/customer-journey-stage',
+					'attributes' => array(
+						'label' => 'Lorem Ipsum',
+						'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+						'mediaUrl' => 'https://placekittens.com/200/200'
+					)
+				),
+				array(
+					'name' => 'seon/customer-journey-stage',
+					'attributes' => array(
+						'label' => 'Lorem Ipsum',
+						'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+						'mediaUrl' => 'https://placekittens.com/200/200'
+					)
+				),
+				array(
+					'name' => 'seon/customer-journey-stage',
+					'attributes' => array(
+						'label' => 'Lorem Ipsum',
+						'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+						'mediaUrl' => 'https://placekittens.com/200/200'
+					)
+				)
+			),
+			'viewportWidth' => 1200
 		),
 		'supports' => array(
 			'align' => array(

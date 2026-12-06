@@ -7,7 +7,39 @@
   "category": "widgets",
   "icon": "groups",
   "description": "Display a list of Customer Journey Stage blocks.",
-  "example": {},
+  "example": {
+    "attributes": {
+      "heading": "Lorem Ipsum",
+      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    },
+    "innerBlocks": [
+      {
+        "name": "seon/customer-journey-stage",
+        "attributes": {
+          "label": "Lorem Ipsum",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "mediaUrl": "https://placekittens.com/200/200"
+        }
+      },
+      {
+        "name": "seon/customer-journey-stage",
+        "attributes": {
+          "label": "Lorem Ipsum",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "mediaUrl": "https://placekittens.com/200/200"
+        }
+      },
+      {
+        "name": "seon/customer-journey-stage",
+        "attributes": {
+          "label": "Lorem Ipsum",
+          "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "mediaUrl": "https://placekittens.com/200/200"
+        }
+      }
+    ],
+    "viewportWidth": 1200
+  },
   "supports": {
     "align": [
       "wide",
