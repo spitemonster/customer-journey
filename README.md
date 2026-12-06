@@ -32,9 +32,10 @@ I utilized Claude Code for rubber ducking (I was a little rusty with the Interac
 ## Performance
 
 - block only loads its assets when it is added to a page
-- bundled scripts are ~3kb
+- bundled scripts are ~3kb delivered
     - aside from Interactivity API, there are no dependencies in the front end scripts
-- bundled styles are ~8kb
+- bundled styles are ~12kb before gzip and delivery
+    - in testing bundled styles were reliably inlined in the head, which made a final compressed estimate hard
 
 ## Accessibility
 
