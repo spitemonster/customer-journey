@@ -6,7 +6,7 @@ download this repo, unzip and add to your site's plugins directory. no build ste
 
 ## Usage
 
-Upon activation, adds Customer Journey and Customer Journey Stage blocks to the block library. Stage blocks may only be added as children of the Customer Journey block. The Customer Journey block contains inline Heading and Intro fields and has a Default and an Inverse block style and makes text, heading and background colors available to override style defaults.
+Upon activation, adds Customer Journey and Customer Journey Step blocks to the block library. Step blocks may only be added as children of the Customer Journey block. The Customer Journey block contains inline Heading and Intro fields and has a Default and an Inverse block style and makes text, heading and background colors available to override style defaults.
 
 ## Development
 
@@ -66,13 +66,13 @@ I noted a handful of discrepancies between the brief and the production block, w
 
 ### Architecture
 
-I built from the start with a parent/child block hierarchy in mind. We don't really need the child block to do anything other than hold attributes. The **Customer Journey** parent block renders the **Customer Journey Stage** by reading their attributes. I might have placed the stage content in its own `render.php` but with the aria pattern I needed to be able to easily pass IDs around.
+I built from the start with a parent/child block hierarchy in mind. We don't really need the child block to do anything other than hold attributes. The **Customer Journey** parent block renders the **Customer Journey Step** by reading their attributes. I might have placed the step content in its own `render.php` but with the aria pattern I needed to be able to easily pass IDs around.
 
 #### Customer Journey
 
-Main block. Inline header and subhead fields, a default set of 3 tabs and a maximum of 6 as per the brief, enforced in the editor and at render. Can only have customer-journey-stage blocks as children.
+Main block. Inline header and subhead fields, a default set of 3 tabs and a maximum of 6 as per the brief, enforced in the editor and at render. Can only have customer-journey-step blocks as children.
 
-#### Customer Journey Stage
+#### Customer Journey Step
 
 Child block that can only be inserted into the customer-journey block. Essentially is only used for its attributes as its content is rendered by its customer-journey-block. allows adding, removing and rearranging blocks from the editor view without messing with a sidebar. That said, it does have sidebar fields for the media and the optional alt text.
 
@@ -91,7 +91,7 @@ This kind of block is a prime use case for the Interactivity API: many component
 Heading into production, I would want to get it merged into a staging environment and into a real context and ensure it performs in a live environment and used by people who did not build it. I also have a couple of open items that could use some feedback if this were about to go into production:
 
 - Address posters for video media. Without a poster, reduced motion visitors will not see anything unless they push the play button. I have solutions in mind but I triaged this.
-- Modify the media editing experience for the stages so the image can be clicked. As it stands the user can edit media from a toolbar button and the sidebar, but it would be nice to have the media area clickable as well. Again, solutions in mind but triage.
+- Modify the media editing experience for the steps so the image can be clicked. As it stands the user can edit media from a toolbar button and the sidebar, but it would be nice to have the media area clickable as well. Again, solutions in mind but triage.
 
 ## Handling Block Deprecations
 

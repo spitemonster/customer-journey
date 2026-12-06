@@ -3,14 +3,14 @@
 @use "scss/customer-journey-tab";
 
 @property --cj-progress {
-	syntax: "<percentage>";
+	syntax: "<number>";
 	inherits: true;
-	initial-value: 0%;
+	initial-value: 0;
 }
 
 @keyframes cj-progress {
 	to {
-		--cj-progress: 100%;
+		--cj-progress: 1;
 	}
 }
 
@@ -59,7 +59,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		--cj-global-transition-time: 0s;
-		--cj-global-transition: none;
+		// --cj-global-transition: none;
 	}
 
 	@media (max-width: variables.$viewport_min_width) {
@@ -69,7 +69,7 @@
 	}
 
 	// panel list reset
-	// keeps stages class entirely style focused
+	// keeps steps class entirely style focused
 	ol {
 		margin: 0;
 		padding: 0;

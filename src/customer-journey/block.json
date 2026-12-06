@@ -6,7 +6,7 @@
 	"title": "Customer Journey",
 	"category": "widgets",
 	"icon": "groups",
-	"description": "Display a list of Customer Journey Stage blocks.",
+	"description": "Display a list of Customer Journey Step blocks.",
 	"example": {
 		"attributes": {
 			"heading": "Lorem Ipsum",
@@ -14,7 +14,7 @@
 		},
 		"innerBlocks": [
 			{
-				"name": "seon/customer-journey-stage",
+				"name": "seon/customer-journey-step",
 				"attributes": {
 					"label": "Lorem Ipsum",
 					"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -22,7 +22,7 @@
 				}
 			},
 			{
-				"name": "seon/customer-journey-stage",
+				"name": "seon/customer-journey-step",
 				"attributes": {
 					"label": "Lorem Ipsum",
 					"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -30,7 +30,7 @@
 				}
 			},
 			{
-				"name": "seon/customer-journey-stage",
+				"name": "seon/customer-journey-step",
 				"attributes": {
 					"label": "Lorem Ipsum",
 					"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -54,7 +54,7 @@
 		"html": false,
 		"interactivity": true
 	},
-	"allowedBlocks": [ "seon/customer-journey-stage" ],
+	"allowedBlocks": [ "seon/customer-journey-step" ],
 	"attributes": {
 		"heading": { "type": "string", "default": "" },
 		"headingLevel": { "type": "number", "default": 2, "enum": [ 2, 3, 4 ] },

@@ -2,8 +2,8 @@ import { test, expect } from '@wordpress/e2e-test-utils-playwright';
 import {
 	createCustomerJourneyMarkup,
 	scrollToCustomerJourney,
-	getActiveStageProgress,
-	finishStage,
+	getActiveStepProgress,
+	finishStep,
 } from './utils';
 
 let postId;
@@ -34,7 +34,7 @@ test.afterAll( async ( { requestUtils } ) => {
 test.describe( 'no scripts', () => {
 	test.use( { javaScriptEnabled: false } );
 
-	test( 'every stage is open', async ( { page } ) => {
+	test( 'every step is open', async ( { page } ) => {
 		await page.goto( `/?p=${ postId }` );
 
 		for ( const n of [ 1, 2, 3 ] ) {
@@ -51,7 +51,7 @@ test.describe( 'with scripts', () => {
 		await scrollToCustomerJourney( page );
 	} );
 
-	test( 'autoplays through every stage and wraps to the first', async ( {
+	test( 'autoplays through every step and wraps to the first', async ( {
 		page,
 	} ) => {
 		const tabs = page.locator( '.customer-journey-tab' );
@@ -61,14 +61,14 @@ test.describe( 'with scripts', () => {
 		);
 		await expect( tabs.nth( 0 ) ).toHaveClass( /is-active/ );
 
-		await finishStage( page );
+		await finishStep( page );
 		await expect( tabs.nth( 1 ) ).toHaveClass( /is-active/ );
 		await expect( tabs.nth( 0 ) ).toHaveClass( /is-completed/ );
 
-		await finishStage( page );
+		await finishStep( page );
 		await expect( tabs.nth( 2 ) ).toHaveClass( /is-active/ );
 
-		await finishStage( page );
+		await finishStep( page );
 		await expect( tabs.nth( 0 ) ).toHaveClass( /is-active/ );
 	} );
 
@@ -79,12 +79,12 @@ test.describe( 'with scripts', () => {
 			/is-advancing/
 		);
 		await expect
-			.poll( () => getActiveStageProgress( page ) )
+			.poll( () => getActiveStepProgress( page ) )
 			.toBe( 'paused' );
 	} );
 
-	test( 'clicking a stage opens it', async ( { page } ) => {
-		const toggle = page.getByRole( 'button', { name: 'Stage 3' } );
+	test( 'clicking a step opens it', async ( { page } ) => {
+		const toggle = page.getByRole( 'button', { name: 'Step 3' } );
 
 		await toggle.click();
 
@@ -92,7 +92,7 @@ test.describe( 'with scripts', () => {
 		await expect( page.getByText( 'Description 3' ) ).toBeVisible();
 	} );
 
-	test( 'hovering the active stage holds everything', async ( { page } ) => {
+	test( 'hovering the active step holds everything', async ( { page } ) => {
 		const playButton = page.locator( '.customer-journey__play-button' );
 
 		await page
@@ -109,7 +109,7 @@ test.describe( 'with scripts', () => {
 			'Play animation'
 		);
 		await expect
-			.poll( () => getActiveStageProgress( page ) )
+			.poll( () => getActiveStepProgress( page ) )
 			.toBe( 'paused' );
 
 		await page.mouse.move( 0, 0 );
@@ -119,12 +119,12 @@ test.describe( 'with scripts', () => {
 			'Pause animation'
 		);
 		await expect
-			.poll( () => getActiveStageProgress( page ) )
+			.poll( () => getActiveStepProgress( page ) )
 			.toBe( 'running' );
 	} );
 
-	test( 'hovering an inactive stage does not hold', async ( { page } ) => {
-		await page.getByRole( 'button', { name: 'Stage 3' } ).hover();
+	test( 'hovering an inactive step does not hold', async ( { page } ) => {
+		await page.getByRole( 'button', { name: 'Step 3' } ).hover();
 
 		await expect( page.locator( '.customer-journey' ) ).toHaveClass(
 			/is-advancing/
@@ -140,7 +140,7 @@ test.describe( 'with scripts', () => {
 			'Play animation'
 		);
 		await expect
-			.poll( () => getActiveStageProgress( page ) )
+			.poll( () => getActiveStepProgress( page ) )
 			.toBe( 'paused' );
 
 		await playButton.click();
@@ -149,11 +149,11 @@ test.describe( 'with scripts', () => {
 			'Pause animation'
 		);
 		await expect
-			.poll( () => getActiveStageProgress( page ) )
+			.poll( () => getActiveStepProgress( page ) )
 			.toBe( 'running' );
 	} );
 
-	test( 'arrow, home and end keys move focus between stages', async ( {
+	test( 'arrow, home and end keys move focus between steps', async ( {
 		page,
 	} ) => {
 		const toggles = page.locator( '.customer-journey-tab__toggle' );
@@ -179,7 +179,7 @@ test.describe( 'with scripts', () => {
 		);
 	} );
 
-	test( 'reduced motion starts paused and selecting a stage keeps it paused', async ( {
+	test( 'reduced motion starts paused and selecting a step keeps it paused', async ( {
 		page,
 	} ) => {
 		await page.emulateMedia( { reducedMotion: 'reduce' } );
@@ -192,7 +192,7 @@ test.describe( 'with scripts', () => {
 			'Play animation'
 		);
 
-		await page.getByRole( 'button', { name: 'Stage 2' } ).click();
+		await page.getByRole( 'button', { name: 'Step 2' } ).click();
 		await page.mouse.move( 0, 0 ); // drop the hover hold so only `paused` is in play
 
 		await expect( playButton ).toHaveAttribute(
@@ -200,7 +200,7 @@ test.describe( 'with scripts', () => {
 			'Play animation'
 		);
 		await expect
-			.poll( () => getActiveStageProgress( page ) )
+			.poll( () => getActiveStepProgress( page ) )
 			.toBe( 'paused' );
 	} );
 } );

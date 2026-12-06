@@ -10,33 +10,33 @@
  */
 
 /**
- * Inner stage blocks, converted to an array for ease of filtering later.
+ * Inner step blocks, converted to an array for ease of filtering later.
  *
- * @var WP_Block[] $stages
+ * @var WP_Block[] $steps
  */
-$stages = $block->inner_blocks instanceof WP_Block_List
+$steps = $block->inner_blocks instanceof WP_Block_List
 	? iterator_to_array( $block->inner_blocks )
 	: array();
 
-if ( empty( $stages ) ) {
+if ( empty( $steps ) ) {
 	return; // Nothing to render if no steps have been added.
 }
 
-// Filter out any stages that do not have a label.
-$filtered_stages = array_values(
+// Filter out any steps that do not have a label.
+$filtered_steps = array_values(
 	array_filter(
-		$stages,
-		function ( WP_Block $stage ) {
-			return ! empty( $stage->attributes['label'] );
+		$steps,
+		function ( WP_Block $step ) {
+			return ! empty( $step->attributes['label'] );
 		}
 	)
 );
 
-if ( empty( $filtered_stages ) ) {
-	return; // Skip if none of the stages are valid.
+if ( empty( $filtered_steps ) ) {
+	return; // Skip if none of the steps are valid.
 }
 
-$filtered_stages = array_slice( $filtered_stages, 0, 6 ); // Matches editor max.
+$filtered_steps = array_slice( $filtered_steps, 0, 6 ); // Matches editor max.
 
 $heading       = trim( $attributes['heading'] ?? '' );
 $heading_level = $attributes['headingLevel'] ?? 2;
@@ -67,11 +67,11 @@ if ( ! empty( $heading ) ) {
 
 // Set up interactivity context.
 $interactivity_context = array(
-	'activeStage'   => 0,
-	'totalStages'   => (int) count( $filtered_stages ),
+	'activeStep'    => 0,
+	'totalSteps'    => (int) count( $filtered_steps ),
 	'paused'        => ! $autoplay,
-	'focusedStage'  => null,
-	'hoveredStage'  => null,
+	'focusedStep'   => null,
+	'hoveredStep'   => null,
 	'inView'        => false,
 	'enhanced'      => false,
 	'reducedMotion' => false,
@@ -89,7 +89,7 @@ wp_interactivity_state(
 		'labels'         => $labels,
 		'isActive'       => function () {
 			$context = wp_interactivity_get_context();
-			return $context['index'] === $context['activeStage'];
+			return $context['index'] === $context['activeStep'];
 		},
 		'isPaused'       => function () {
 			$context = wp_interactivity_get_context();
@@ -101,11 +101,11 @@ wp_interactivity_state(
 		},
 		'isUpcoming'     => function () {
 			$context = wp_interactivity_get_context();
-			return $context['activeStage'] < $context['index'];
+			return $context['activeStep'] < $context['index'];
 		},
 		'isCompleted'    => function () {
 			$context = wp_interactivity_get_context();
-			return $context['activeStage'] > $context['index'];
+			return $context['activeStep'] > $context['index'];
 		},
 	)
 );
@@ -143,7 +143,7 @@ wp_interactivity_state(
 
 	<div class="customer-journey__body">
 
-		<?php if ( count( $filtered_stages ) > 1 || $has_video ) : ?>
+		<?php if ( count( $filtered_steps ) > 1 || $has_video ) : ?>
 			<button
 				type="button"
 				id="<?php echo esc_attr( $inst_id . '_play-button' ); ?>"
@@ -177,18 +177,18 @@ wp_interactivity_state(
 				</span>
 			</button>
 		<?php endif; ?>
-		<ol class="customer-journey__stages" role="list">
+		<ol class="customer-journey__steps" role="list">
 			<?php
-			foreach ( $filtered_stages as $idx => $stage ) :
-				$stage_attributes = $stage->attributes;
-				$stage_id         = wp_unique_id( $inst_id . '-' . $idx . '-' );
-				$label            = $stage_attributes['label'] ?? '';
-				$description      = $stage_attributes['description'] ?? '';
+			foreach ( $filtered_steps as $idx => $step ) :
+				$step_attributes = $step->attributes;
+				$step_id         = wp_unique_id( $inst_id . '-' . $idx . '-' );
+				$label           = $step_attributes['label'] ?? '';
+				$description     = $step_attributes['description'] ?? '';
 
-				$media_id   = absint( $stage_attributes['mediaId'] ?? 0 );
+				$media_id   = absint( $step_attributes['mediaId'] ?? 0 );
 				$media_type = '';
 
-				$media_alt = $stage_attributes['mediaAlt'] ?? '';
+				$media_alt = $step_attributes['mediaAlt'] ?? '';
 
 				if ( $media_id ) {
 					$mime = (string) get_post_mime_type( $media_id );
@@ -211,7 +211,7 @@ wp_interactivity_state(
 					echo wp_interactivity_data_wp_context(
 						array(
 							'index'         => $idx,
-							'descriptionId' => ! empty( $description ) ? $stage_id . '-description' : null,
+							'descriptionId' => ! empty( $description ) ? $step_id . '-description' : null,
 						)
 					);
 					?>
@@ -219,9 +219,9 @@ wp_interactivity_state(
 
 					<button
 						type="button"
-						id="<?php echo esc_attr( $stage_id . '-toggle' ); ?>"
+						id="<?php echo esc_attr( $step_id . '-toggle' ); ?>"
 						class="customer-journey-tab__toggle"
-						aria-controls="<?php echo esc_attr( $stage_id . '-content' ); ?>"
+						aria-controls="<?php echo esc_attr( $step_id . '-content' ); ?>"
 
 						data-wp-bind--aria-expanded="state.isActive"
 						data-wp-on--click="actions.select"
@@ -229,7 +229,7 @@ wp_interactivity_state(
 						data-wp-on--pointerleave="actions.hover"
 						data-wp-on--focus="actions.focus"
 						data-wp-on--blur="actions.focus"
-						data-stage-index="<?php echo esc_attr( $idx ); ?>"
+						data-step-index="<?php echo esc_attr( $idx ); ?>"
 						>
 
 						<span class="customer-journey-tab__marker">
@@ -242,9 +242,9 @@ wp_interactivity_state(
 						</span>
 					</button>
 
-					<div id="<?php echo esc_attr( $stage_id . '-content' ); ?>" class="customer-journey-tab__content">
+					<div id="<?php echo esc_attr( $step_id . '-content' ); ?>" class="customer-journey-tab__content">
 
-						<div id="<?php echo esc_attr( $stage_id . '-description' ); ?>" class="customer-journey-tab__description">
+						<div id="<?php echo esc_attr( $step_id . '-description' ); ?>" class="customer-journey-tab__description">
 							<?php echo wp_kses_post( $description ); ?>
 						</div>
 

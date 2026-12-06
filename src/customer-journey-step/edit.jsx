@@ -25,7 +25,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { label, description, mediaId, mediaType, mediaUrl, mediaAlt } =
 		attributes;
 
-	// store the selected stage block so it stays active if the user focuses on something else
+	// store the selected step block so it stays active if the user focuses on something else
 	const { order, selectedId } = useSelect(
 		( select ) => {
 			const {
@@ -176,7 +176,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( value ) =>
 							setAttributes( { label: value } )
 						}
-						placeholder={ __( 'Stage label', 'seon' ) }
+						placeholder={ __( 'Step label', 'seon' ) }
 						allowedFormats={ [] }
 						disableLineBreaks
 					/>
@@ -189,7 +189,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						onChange={ ( value ) =>
 							setAttributes( { description: value } )
 						}
-						placeholder={ __( 'Describe this stage…', 'seon' ) }
+						placeholder={ __( 'Describe this step…', 'seon' ) }
 						allowedFormats={ [
 							'core/bold',
 							'core/italic',

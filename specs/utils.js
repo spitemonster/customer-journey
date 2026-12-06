@@ -1,14 +1,14 @@
 export function createCustomerJourneyMarkup( {
 	autoplay = true,
 	interval = 5,
-	stages = 3,
+	steps = 3,
 } = {} ) {
-	const stageBlocks = Array.from( { length: stages }, ( _, i ) => {
+	const stepBlocks = Array.from( { length: steps }, ( _, i ) => {
 		const attrs = {
-			label: `Stage ${ i + 1 }`,
+			label: `Step ${ i + 1 }`,
 			description: `Description ${ i + 1 }`,
 		};
-		return `<!-- wp:seon/customer-journey-stage ${ JSON.stringify( attrs ) } /-->`;
+		return `<!-- wp:seon/customer-journey-step ${ JSON.stringify( attrs ) } /-->`;
 	} ).join( '\n' );
 
 	// spacers either side so the block starts off screen and can be scrolled to center
@@ -23,7 +23,7 @@ export function createCustomerJourneyMarkup( {
 
 	return [
 		spacer,
-		`<!-- wp:seon/customer-journey ${ journeyAttrs } -->\n${ stageBlocks }\n<!-- /wp:seon/customer-journey -->`,
+		`<!-- wp:seon/customer-journey ${ journeyAttrs } -->\n${ stepBlocks }\n<!-- /wp:seon/customer-journey -->`,
 		spacer,
 	].join( '\n' );
 }
@@ -34,8 +34,8 @@ export async function scrollToCustomerJourney( page ) {
 		.evaluate( ( el ) => el.scrollIntoView( { block: 'center' } ) );
 }
 
-// play state of the css progress animation on the active stage
-export function getActiveStageProgress( page ) {
+// play state of the css progress animation on the active step
+export function getActiveStepProgress( page ) {
 	return page
 		.locator( '.customer-journey-tab.is-active' )
 		.evaluate( ( el ) => {
@@ -46,8 +46,8 @@ export function getActiveStageProgress( page ) {
 		} );
 }
 
-// skips current stage to the end by triggering animation finish
-export async function finishStage( page ) {
+// skips current step to the end by triggering animation finish
+export async function finishStep( page ) {
 	await page
 		.locator( '.customer-journey-tab.is-active' )
 		.evaluate( ( el ) => {

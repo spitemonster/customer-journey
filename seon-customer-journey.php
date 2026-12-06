@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       SEON Customer Journey
- * Description:       Add Customer Journey and Customer Journey Stage blocks to your block library.
+ * Description:       Add Customer Journey and Customer Journey Step blocks to your block library.
  * Version:           0.1.0
  * Requires at least: 6.8
  * Requires PHP:      7.4

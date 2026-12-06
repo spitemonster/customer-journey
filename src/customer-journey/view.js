@@ -13,22 +13,22 @@ const { state } = store( 'seon/customer-journey', {
 	state: {
 		get isActive() {
 			const context = getContext();
-			return context.index === context.activeStage;
+			return context.index === context.activeStep;
 		},
 
 		get isCompleted() {
 			const context = getContext();
-			return context.index < context.activeStage;
+			return context.index < context.activeStep;
 		},
 
 		get isUpcoming() {
 			const context = getContext();
-			return context.index > context.activeStage;
+			return context.index > context.activeStep;
 		},
 
 		get isHeld() {
 			const context = getContext();
-			return context.hoveredStage === context.activeStage;
+			return context.hoveredStep === context.activeStep;
 		},
 
 		get isPaused() {
@@ -37,9 +37,7 @@ const { state } = store( 'seon/customer-journey', {
 
 		get isAdvancing() {
 			const context = getContext();
-			return (
-				context.totalStages > 1 && context.inView && ! state.isPaused
-			);
+			return context.totalSteps > 1 && context.inView && ! state.isPaused;
 		},
 
 		get shouldPlayVideo() {
@@ -54,9 +52,9 @@ const { state } = store( 'seon/customer-journey', {
 	actions: {
 		select() {
 			const context = getContext();
-			context.activeStage = context.index;
-			if ( context.activeStage !== context.hoveredStage ) {
-				context.hoveredStage = null;
+			context.activeStep = context.index;
+			if ( context.activeStep !== context.hoveredStep ) {
+				context.hoveredStep = null;
 			}
 
 			if ( ! context.reducedMotion ) {
@@ -71,9 +69,9 @@ const { state } = store( 'seon/customer-journey', {
 			const context = getContext();
 
 			if ( event.type === 'pointerenter' ) {
-				context.hoveredStage = context.index;
-			} else if ( context.hoveredStage === context.index ) {
-				context.hoveredStage = null;
+				context.hoveredStep = context.index;
+			} else if ( context.hoveredStep === context.index ) {
+				context.hoveredStep = null;
 			}
 		},
 		focus( event ) {
@@ -81,13 +79,13 @@ const { state } = store( 'seon/customer-journey', {
 
 			if ( event.type === 'focus' ) {
 				if ( event.target.matches( ':focus-visible' ) ) {
-					context.focusedStage = context.index;
+					context.focusedStep = context.index;
 				}
 				return;
 			}
 
-			if ( context.focusedStage === context.index ) {
-				context.focusedStage = null;
+			if ( context.focusedStep === context.index ) {
+				context.focusedStep = null;
 			}
 		},
 		keydown( event ) {
@@ -122,12 +120,12 @@ const { state } = store( 'seon/customer-journey', {
 
 			event.preventDefault();
 
-			const { totalStages } = getContext();
-			const idx = Number( t.dataset.stageIndex );
+			const { totalSteps } = getContext();
+			const idx = Number( t.dataset.stepIndex );
 			const dir = keys[ event.key ];
 			const nextStep = Math.max(
 				0,
-				Math.min( totalStages - 1, idx + dir )
+				Math.min( totalSteps - 1, idx + dir )
 			);
 
 			toggles[ nextStep ].focus();
@@ -142,12 +140,12 @@ const { state } = store( 'seon/customer-journey', {
 			}
 
 			const context = getContext();
-			context.activeStage =
-				( context.activeStage + 1 ) % context.totalStages;
+			context.activeStep =
+				( context.activeStep + 1 ) % context.totalSteps;
 		},
 	},
 	callbacks: {
-		// css gates the accordion on this, so no-js gets every stage open
+		// css gates the accordion on this, so no-js gets every step open
 		enhance() {
 			getContext().enhanced = true;
 		},
@@ -207,7 +205,7 @@ const { state } = store( 'seon/customer-journey', {
 
 			video.pause();
 
-			// only rewind when the stage closes, not when it's held/paused
+			// only rewind when the step closes, not when it's held/paused
 			if ( ! state.isActive ) {
 				video.currentTime = 0;
 			}

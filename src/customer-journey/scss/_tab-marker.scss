@@ -63,7 +63,7 @@
 				#000 calc(100% - 2px)
 			);
 			background: conic-gradient(
-				var(--cj-accent) var(--cj-progress, 0%),
+				var(--cj-accent) calc(var(--cj-progress, 0) * 100%),
 				color-mix(in srgb, var(--cj-accent) 25%, transparent) 0
 			);
 

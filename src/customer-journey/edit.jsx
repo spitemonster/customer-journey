@@ -12,21 +12,21 @@ import {
 import { ToggleControl, RangeControl, PanelBody } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 
-const STAGE = 'seon/customer-journey-stage';
-const MAX_STAGES = 6;
+const STEP = 'seon/customer-journey-step';
+const MAX_STEPS = 6;
 
 // lock first three from being removed
 const TEMPLATE = [
-	[ STAGE, { lock: { remove: true } } ],
-	[ STAGE, { lock: { remove: true } } ],
-	[ STAGE, { lock: { remove: true } } ],
+	[ STEP, { lock: { remove: true } } ],
+	[ STEP, { lock: { remove: true } } ],
+	[ STEP, { lock: { remove: true } } ],
 ];
 
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const { heading, headingLevel, intro, autoplay, autoplayInterval } =
 		attributes;
 
-	const stageCount = useSelect(
+	const stepCount = useSelect(
 		( select ) => select( blockEditorStore ).getBlockCount( clientId ),
 		[ clientId ]
 	);
@@ -36,11 +36,11 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	} );
 
 	const innerBlocksProps = useInnerBlocksProps(
-		{ className: 'customer-journey__stages' },
+		{ className: 'customer-journey__steps' },
 		{
 			template: TEMPLATE,
 			orientation: 'vertical',
-			allowedBlocks: stageCount >= MAX_STAGES ? [] : [ STAGE ],
+			allowedBlocks: stepCount >= MAX_STEPS ? [] : [ STEP ],
 		}
 	);
 

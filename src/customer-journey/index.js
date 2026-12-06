@@ -27,7 +27,7 @@ registerBlockType( metadata.name, {
 			},
 			innerBlocks: [
 				{
-					name: 'seon/customer-journey-stage',
+					name: 'seon/customer-journey-step',
 					attributes: {
 						label: 'Registration',
 						description:
@@ -36,7 +36,7 @@ registerBlockType( metadata.name, {
 					},
 				},
 				{
-					name: 'seon/customer-journey-stage',
+					name: 'seon/customer-journey-step',
 					attributes: {
 						label: 'KYC',
 						description:
@@ -45,7 +45,7 @@ registerBlockType( metadata.name, {
 					},
 				},
 				{
-					name: 'seon/customer-journey-stage',
+					name: 'seon/customer-journey-step',
 					attributes: {
 						label: 'Login',
 						description:
@@ -54,7 +54,7 @@ registerBlockType( metadata.name, {
 					},
 				},
 				{
-					name: 'seon/customer-journey-stage',
+					name: 'seon/customer-journey-step',
 					attributes: {
 						label: 'Deposit',
 						description:
@@ -63,7 +63,7 @@ registerBlockType( metadata.name, {
 					},
 				},
 				{
-					name: 'seon/customer-journey-stage',
+					name: 'seon/customer-journey-step',
 					attributes: {
 						label: 'Withdrawal',
 						description:
