@@ -9,7 +9,7 @@ return array(
 		'title' => 'Customer Journey',
 		'category' => 'widgets',
 		'icon' => 'groups',
-		'description' => 'Display a list of Customer Journey Stage blocks.',
+		'description' => 'Display a list of Customer Journey Step blocks.',
 		'example' => array(
 			'attributes' => array(
 				'heading' => 'Lorem Ipsum',
@@ -17,7 +17,7 @@ return array(
 			),
 			'innerBlocks' => array(
 				array(
-					'name' => 'seon/customer-journey-stage',
+					'name' => 'seon/customer-journey-step',
 					'attributes' => array(
 						'label' => 'Lorem Ipsum',
 						'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
@@ -25,7 +25,7 @@ return array(
 					)
 				),
 				array(
-					'name' => 'seon/customer-journey-stage',
+					'name' => 'seon/customer-journey-step',
 					'attributes' => array(
 						'label' => 'Lorem Ipsum',
 						'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
@@ -33,7 +33,7 @@ return array(
 					)
 				),
 				array(
-					'name' => 'seon/customer-journey-stage',
+					'name' => 'seon/customer-journey-step',
 					'attributes' => array(
 						'label' => 'Lorem Ipsum',
 						'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
@@ -61,7 +61,7 @@ return array(
 			'interactivity' => true
 		),
 		'allowedBlocks' => array(
-			'seon/customer-journey-stage'
+			'seon/customer-journey-step'
 		),
 		'attributes' => array(
 			'heading' => array(
@@ -113,6 +113,54 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'seon/customer-journey-stage',
 		'title' => 'Customer Journey Stage',
+		'parent' => array(
+			'seon/customer-journey'
+		),
+		'textdomain' => 'seon',
+		'icon' => 'editor-ol',
+		'description' => 'Display a label, content and media inside a Customer Journey block.',
+		'attributes' => array(
+			'label' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'description' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'mediaId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'mediaType' => array(
+				'type' => 'string',
+				'default' => '',
+				'enum' => array(
+					'',
+					'image',
+					'video'
+				)
+			),
+			'mediaUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'mediaAlt' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'reusable' => false
+		),
+		'editorScript' => 'file:./index.js'
+	),
+	'customer-journey-step' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'seon/customer-journey-step',
+		'title' => 'Customer Journey Step',
 		'parent' => array(
 			'seon/customer-journey'
 		),
