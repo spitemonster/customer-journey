@@ -61,7 +61,6 @@ const { state } = store( 'seon/customer-journey', {
 			context.activeStage = context.index;
 			context.hoveredStage = null;
 			context.elapsed = 0;
-			context.isAdvancing = false;
 			context.paused = true;
 		},
 		hover( event ) {

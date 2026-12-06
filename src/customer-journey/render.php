@@ -181,8 +181,6 @@ wp_interactivity_state(
 					data-wp-class--is-upcoming="state.isUpcoming"
 					data-wp-class--is-active="state.isActive"
 					data-wp-class--is-completed="state.isCompleted"
-					data-wp-on--pointerenter="actions.hover"
-					data-wp-on--pointerleave="actions.hover"
 					<?php
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core.
 					echo wp_interactivity_data_wp_context(
@@ -202,6 +200,8 @@ wp_interactivity_state(
 						data-wp-on--click="actions.select"
 						data-wp-bind--aria-expanded="state.isActive"
 						data-wp-bind--aria-describedby="state.describedBy"
+						data-wp-on--pointerenter="actions.hover"
+						data-wp-on--pointerleave="actions.hover"
 						data-stage-index="<?php echo esc_attr( $idx ); ?>"
 						>
 
