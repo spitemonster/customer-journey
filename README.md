@@ -25,11 +25,12 @@ I utilized Claude Code for rubber ducking (I was a little rusty with the Interac
 
 - block only loads its assets when it is added to a page
 - bundled scripts are ~3kb
+    - aside from Interactivity API, there are no dependencies in the front end scripts
 - bundled styles are ~8kb
 
 ## Accessibility
 
-I modeled this on the aria accordion pattern. When I consider this kind of thing, the kind of "thing" to model, I typically try and think about it in its simplest form, without styles or scripts, and what that would look like and that guides my decision-making. To me this was a list of figures, a list of blocks that contain some media and a description, so that model is what I applied when researching the right pattern.
+I modeled this on the aria accordion pattern as this appears to me to be the intent, just with a split up layout. There is only ever one step visible and they are all related by their content in that they are "steps" in a "journey." There is also the question of the markup; if this were reduced to plain html on a page with default browser styles from 1992, what would the user see? That in mind it made sense to me to keep all of the content together in their list items and worry about positioning with styles.
 
 Tested using:
 
@@ -52,12 +53,12 @@ I noted a handful of discrepancies between the brief and the production block, w
 
 - Brief calls out both block style variations as well as block supports which are, to some extent, in conflict
     - I ultimately chose both: default and inverse block styles copied from production that can be overridden by block color, heading and background color options
-- Brief calls out keeping media with content on mobile but on production, media is not displayed on mobile
-    - I stuck to the brief and include media with its content on every step rather than having it in a separate panel.
+- Brief calls out keeping media with content on mobile but, on production, media is not displayed on mobile
+    - I stuck to the brief and included media with its content on every step rather than having it in a separate panel.
 
 ### Architecture
 
-I opted to build this with a parent/child block hierarchy for ease of editing as well as ensuring that changes to markup and styles don't require an editor save to take effect.
+I built from the start with a parent/child block hierarchy in mind. We don't really need the child block to do anything other than hold attributes. The **Customer Journey** parent block renders the **Customer Journey Stage** by reading their attributes. I might have placed the stage content in its own `render.php` but with the aria pattern I needed to be able to easily pass IDs around.
 
 #### Customer Journey
 
@@ -84,7 +85,3 @@ Heading into production, I would want to get it merged into a staging environmen
 ## Handling Block Deprecations
 
 Per the brief, I'd like to just include a note about handling block deprecations. If we ended up in a situation where we had a broken block across hundreds of pages, I'd first attempt to pull the previous block format from git and store it as a deprecation on the block which should, theoretically, resolve any actively broken blocks. After which, depending on how desperate the situation is, I'd investigate querying the database and parsing and replacing block content, but that would probably be overkill if we can keep old markup working.
-
-## What I'd have done differently
-
-i was maybe too eager to get started and did not confirm a timeline and i did not give myself maybe as much time as i should have. were this something i was building for production i would have asked more questions at the start which i believe would have saved me some effort down the line.
