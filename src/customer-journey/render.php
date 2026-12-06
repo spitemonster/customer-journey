@@ -235,7 +235,7 @@ wp_interactivity_state(
 
 						<span class="customer-journey-tab__marker">
 							<span class="customer-journey-tab__count" aria-hidden="true">
-								<?php echo esc_html( $idx + 1 ); ?>
+								<?php echo esc_html( '0' . ( $idx + 1 ) ); ?>
 							</span>
 						</span>
 						<span class="customer-journey-tab__label">
