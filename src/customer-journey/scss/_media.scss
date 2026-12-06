@@ -27,7 +27,7 @@
 	@media (min-width: variables.$viewport_min_width) {
 		@media (scripting: enabled) {
 			position: absolute;
-			top: var(--cj-body-padding);
+			top: 0;
 			right: var(--cj-body-padding);
 
 			max-width: var(--cj-media-width);

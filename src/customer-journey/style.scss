@@ -15,6 +15,7 @@
 	--cj-global-transition: var(--cj-global-transition-time) ease;
 	--cj-body-padding: 4rem;
 	--cj-media-ratio: 16 / 15;
+	--cj-content-col-width: 25rem;
 
 	--cj-bg-dark: var(--wp--preset--color--background-inverse);
 	--cj-bg-light: #fff;
@@ -79,13 +80,12 @@
 	color: var(--cj-heading);
 }
 
-.customer-journey-tab__label {
-	color: var(--cj-subtitle);
-}
-
 .customer-journey__intro {
-	color: var(--cj-subtitle);
 	font-size: var(--wp--preset--font-size--large);
+
+	&:not(.customer-journey.has-text-color .customer-journey__intro) {
+		color: var(--cj-subtitle);
+	}
 }
 
 .customer-journey__body {
@@ -104,13 +104,16 @@
 	}
 
 	@media (min-width: variables.$viewport_min_width) {
-		padding: var(--cj-body-padding);
+		padding-inline: var(--cj-body-padding);
 
 		container-type: inline-size;
-		--cj-media-width: min(100cqi, 40rem);
+		--cj-media-width: min(
+			calc(100cqi - var(--cj-content-col-width)),
+			40rem
+		);
 
 		display: grid;
-		grid-template-columns: minmax(0, 25rem) min(100%, 40rem);
+		grid-template-columns: var(--cj-content-col-width) min(100%, 40rem);
 		justify-content: space-between;
 		column-gap: var(--cj-gap-lg);
 		place-items: center;
