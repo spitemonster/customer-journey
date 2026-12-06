@@ -1,9 +1,16 @@
-@media (min-width: 960px) {
+@use "scss/variables";
 
-	.editor-styles-wrapper .customer-journey .customer-journey-tab .customer-journey-tab__media {
-		top: auto;
-		right: auto;
-		left: calc(100cqi - var(--cj-media-width));
-		width: var(--cj-media-width);
+@media (min-width: variables.$viewport_min_width) {
+	.editor-styles-wrapper {
+		.customer-journey__stages > * {
+			margin-block-start: 0;
+		}
+
+		.customer-journey-tab__media {
+			top: auto;
+			right: auto;
+			left: calc(100cqi - var(--cj-media-width));
+			width: var(--cj-media-width);
+		}
 	}
 }
