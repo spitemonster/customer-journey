@@ -57,6 +57,7 @@ $heading_id = $inst_id . '_heading';
 $wrapper_attributes = array(
 	'class'               => 'customer-journey',
 	'data-wp-interactive' => 'seon/customer-journey',
+	'style'               => sprintf( '--cj-interval: %ss;', (float) max( 1, $autoplay_interval ) ),
 );
 
 // Only add labelledby to section if there is content in the heading attribute.
@@ -66,15 +67,14 @@ if ( ! empty( $heading ) ) {
 
 // Set up interactivity context.
 $interactivity_context = array(
-	'activeStage'  => 0,
-	'totalStages'  => (int) count( $filtered_stages ),
-	'interval'     => (float) max( 1, $autoplay_interval ),
-	'paused'       => ! $autoplay,
-	'focus'        => false,
-	'hoveredStage' => null,
-	'inView'       => false,
-	'enhanced'     => false,
-	'elapsed'      => 0,
+	'activeStage'   => 0,
+	'totalStages'   => (int) count( $filtered_stages ),
+	'paused'        => ! $autoplay,
+	'focusedStage'  => null,
+	'hoveredStage'  => null,
+	'inView'        => false,
+	'enhanced'      => false,
+	'reducedMotion' => false,
 );
 
 // Labels for play/pause button which controls all motion.
@@ -91,11 +91,10 @@ wp_interactivity_state(
 			$context = wp_interactivity_get_context();
 			return $context['index'] === $context['activeStage'];
 		},
-		'isAdvancing'    => function () {
+		'isPaused'       => function () {
 			$context = wp_interactivity_get_context();
-			return $context['totalStages'] > 1 && ! $context['paused'] && $context['inView'];
+			return $context['paused'];
 		},
-
 		'playPauseLabel' => function () use ( $labels ) {
 			$context = wp_interactivity_get_context();
 			return $context['paused'] ? $labels['play'] : $labels['pause'];
@@ -116,13 +115,11 @@ wp_interactivity_state(
 	<?php echo get_block_wrapper_attributes( $wrapper_attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>
 	<?php echo wp_interactivity_data_wp_context( $interactivity_context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>
 	data-wp-class--is-advancing="state.isAdvancing"
-	data-wp-watch--autoplay="callbacks.startAutoplay" data-wp-init--motion="callbacks.watchReducedMotion"
-	data-wp-watch--progress="callbacks.syncProgress"
+	data-wp-init--motion="callbacks.watchReducedMotion"
+	data-wp-on--animationend="actions.advance"
 	data-wp-init--in-view="callbacks.watchInView"
 	data-wp-init--enhance="callbacks.enhance"
 	data-wp-class--is-enhanced="context.enhanced"
-	data-wp-on--focusin="actions.focus"
-	data-wp-on--focusout="actions.focus"
 	data-wp-on--keydown="actions.keydown"
 	>
 
@@ -151,7 +148,7 @@ wp_interactivity_state(
 				type="button"
 				id="<?php echo esc_attr( $inst_id . '_play-button' ); ?>"
 				class="customer-journey__play-button"
-				data-wp-class--is-paused="context.paused"
+				data-wp-class--is-paused="state.isPaused"
 				data-wp-on--click="actions.togglePaused"
 				data-wp-bind--aria-label="state.playPauseLabel"
 				>
@@ -230,6 +227,8 @@ wp_interactivity_state(
 						data-wp-on--click="actions.select"
 						data-wp-on--pointerenter="actions.hover"
 						data-wp-on--pointerleave="actions.hover"
+						data-wp-on--focus="actions.focus"
+						data-wp-on--blur="actions.focus"
 						data-stage-index="<?php echo esc_attr( $idx ); ?>"
 						>
 
