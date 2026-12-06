@@ -38,7 +38,7 @@
 		var(--wp--preset--color--inverse-primary) 70%,
 		transparent
 	);
-	--cj-accent: var(--wp--preset--color--action);
+	--cj-accent: #003dd6;
 	--cj-border-light: #94adff;
 
 	--cj-background: var(--cj-bg-light);
@@ -80,6 +80,7 @@
 		--cj-background: var(--cj-bg-dark);
 		--cj-heading: var(--cj-fg-light);
 		--cj-subtitle: var(--cj-fg-gray);
+		--cj-accent: var(--wp--preset--color--action);
 	}
 }
 
