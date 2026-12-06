@@ -108,54 +108,6 @@ return array(
 		'render' => 'file:./render.php',
 		'viewScriptModule' => 'file:./view.js'
 	),
-	'customer-journey-stage' => array(
-		'$schema' => 'https://schemas.wp.org/trunk/block.json',
-		'apiVersion' => 3,
-		'name' => 'seon/customer-journey-stage',
-		'title' => 'Customer Journey Stage',
-		'parent' => array(
-			'seon/customer-journey'
-		),
-		'textdomain' => 'seon',
-		'icon' => 'editor-ol',
-		'description' => 'Display a label, content and media inside a Customer Journey block.',
-		'attributes' => array(
-			'label' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'description' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'mediaId' => array(
-				'type' => 'number',
-				'default' => 0
-			),
-			'mediaType' => array(
-				'type' => 'string',
-				'default' => '',
-				'enum' => array(
-					'',
-					'image',
-					'video'
-				)
-			),
-			'mediaUrl' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'mediaAlt' => array(
-				'type' => 'string',
-				'default' => ''
-			)
-		),
-		'supports' => array(
-			'html' => false,
-			'reusable' => false
-		),
-		'editorScript' => 'file:./index.js'
-	),
 	'customer-journey-step' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

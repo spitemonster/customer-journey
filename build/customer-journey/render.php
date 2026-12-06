@@ -143,7 +143,7 @@ wp_interactivity_state(
 
 	<div class="customer-journey__body">
 
-		<?php if ( count( $filtered_steps ) > 1 || $has_video ) : ?>
+		<?php if ( count( $filtered_steps ) > 1 ) : ?>
 			<button
 				type="button"
 				id="<?php echo esc_attr( $inst_id . '_play-button' ); ?>"
