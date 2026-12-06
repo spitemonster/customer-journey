@@ -1,15 +1,15 @@
 @use "variables";
 
-// play button that hovers over media on desktop
 .customer-journey__play-button {
+	--bg: var(--cj-fg-dark);
 	// disable if interactivity is not setup
 	&:not(.is-enhanced .customer-journey__play-button) {
 		display: none;
 	}
 
 	position: absolute;
-	top: 0;
-	right: 0;
+	top: var(--wp--preset--spacing--500);
+	right: var(--wp--preset--spacing--500);
 
 	display: grid;
 	place-items: center;
@@ -17,12 +17,13 @@
 	height: 2.5rem;
 	width: 2.5rem;
 
-	background: color-mix(in srgb, var(--cj-fg-dark) 60%, transparent);
+	background: color-mix(in srgb, var(--bg) 30%, transparent);
+	transition: background-color var(--cj-global-transition);
 
 	border: none;
 	border-radius: 50%;
 
-	z-index: 5;
+	z-index: 10;
 
 	cursor: pointer;
 
@@ -60,10 +61,29 @@
 		text-align: center;
 	}
 
+	&:is(.is-style-inverse .customer-journey__play-button) {
+		--bg: var(--cj-bg-light);
+
+		top: 0;
+		right: 0;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background: color-mix(in srgb, var(--bg) 60%, transparent);
+	}
+
 	@media (min-width: variables.$viewport_min_width) {
 		top: unset;
-		bottom: calc(1rem);
+		bottom: calc(var(--cj-body-padding) + 1rem);
 		right: calc(var(--cj-body-padding) + 1rem);
+
+		&:is(.is-style-inverse .customer-journey__play-button) {
+			--bg: var(--cj-fg-dark);
+			top: unset;
+			bottom: 1rem;
+			right: calc(var(--cj-body-padding) + 1rem);
+		}
 	}
 
 	@media (forced-colors: active) {

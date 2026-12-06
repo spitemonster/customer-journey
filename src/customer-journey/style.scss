@@ -59,6 +59,13 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		--cj-global-transition-time: 0s;
+		--cj-global-transition: none;
+	}
+
+	@media (max-width: variables.$viewport_min_width) {
+		&:not(.is-style-inverse) {
+			padding-inline: 0 !important;
+		}
 	}
 
 	// panel list reset
@@ -86,6 +93,12 @@
 	text-align: center;
 	margin-inline: auto;
 	margin-block-end: var(--wp--preset--spacing--divided-content-x-spacing);
+
+	&:not(.is-style-inverse .customer-journey__header) {
+		@media (max-width: variables.$viewport_min_width) {
+			padding-inline: var(--wp--preset--spacing--500);
+		}
+	}
 }
 
 .customer-journey__heading {
@@ -113,6 +126,11 @@
 			transparent 1.25px
 		);
 		background-size: 12.544px 12.544px;
+		padding-block: var(--cj-body-padding);
+
+		@media (max-width: variables.$viewport_min_width) {
+			padding-inline: var(--wp--preset--spacing--500);
+		}
 	}
 
 	@media (min-width: variables.$viewport_min_width) {
