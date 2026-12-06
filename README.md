@@ -2,7 +2,7 @@
 
 ## Installation
 
-download this repo, unzip and add to your site's plugins directory. no build step is required. wordpress 6.8 minimum, built with php 8.5. relies the seon.io theme.json file for colors.
+download this repo, unzip and add to your site's plugins directory. no build step is required. wordpress 6.8 minimum, built with php 8.5. relies on the seon.io theme.json file for colors.
 
 ## Usage
 
@@ -36,6 +36,56 @@ I utilized Claude Code for rubber ducking (I was a little rusty with the Interac
     - aside from Interactivity API, there are no dependencies in the front end scripts
 - bundled styles are ~12kb before gzip and delivery
     - in testing bundled styles were reliably inlined in the head, which made a final compressed estimate hard
+
+### Lighthouse
+
+Effectively no difference to page with or without block. There is a 1 point difference in performance with and without the block, but I consider this margin of error or variance between tests.
+
+Desktop without block:
+
+**Performance**: 98
+
+**Accessibility**: 91
+
+**Best Practices**: 96
+
+**SEO**: 92
+
+Mobile without block:
+
+**Performance**: 99
+
+**Accessibility**: 96
+
+**Best Practices**: 96
+
+**SEO**: 92
+
+Desktop with block:
+
+**Performance**: 97
+
+**Accessibility**: 93
+
+**Best Practices**: 96
+
+**SEO**: 92
+
+Mobile with block:
+
+**Performance**: 99
+
+**Accessibility**: 97
+
+**Best Practices**: 96
+
+**SEO**: 92
+
+### CLS
+
+Testing in Chrome and Firefox show no difference to CLS on load when including this block on a page.
+
+One area I fell short of the specifics of the brief was animation of layout properties. In the brief, only animating opacity or scale is called out. However, my experiments with sizing via scale did not have the results I'd have preferred. After testing I determined that visible reflows only occur when there is an abundance of content; I felt this was a reasonable compromise.
 
 ## Accessibility
 
@@ -77,12 +127,6 @@ Main block. Inline header and subhead fields, a default set of 3 tabs and a maxi
 
 Child block that can only be inserted into the customer-journey block. Essentially is only used for its attributes as its content is rendered by its customer-journey-block. allows adding, removing and rearranging blocks from the editor view without messing with a sidebar. That said, it does have sidebar fields for the media and the optional alt text.
 
-### CLS
-
-Testing in Chrome and Firefox display no CLS on load when adding this block to a page.
-
-One area I fell short of the specifics of the brief was animation of layout properties. In the brief, only animating opacity or scale is suggested. However, my experiments with sizing via scale did not have the results I'd have preferred. After testing I determined that visible reflows only occur when there is an abundance of content; I felt this was a reasonable compromise.
-
 ### Interactivity API
 
 This kind of block is a prime use case for the Interactivity API: many components depending on shared state that I would have otherwise had to manually maintain. I don't _love_ the boilerplate it requires with all of the data attributes but I think writing a script to manage state and keyboard navigation would have taken a lot longer to get right, despite it all.
@@ -96,4 +140,4 @@ Heading into production, I would want to get it merged into a staging environmen
 
 ## Handling Block Deprecations
 
-Per the brief, I'd like to just include a note about handling block deprecations. If we ended up in a situation where we had a broken block across hundreds of pages, I'd first attempt to pull the previous block format from git and store it as a deprecation on the block which should, theoretically, resolve any actively broken blocks. After which, depending on how desperate the situation is, I'd investigate querying the database and parsing and replacing block content, but that would probably be overkill if we can keep old markup working.
+This block being rendered server side and thus should never have a markup deprecation. The only deprecation that could come up is if attributes changes, in which case I would add a deprecated field to the block json and set up any feasible migrations.
