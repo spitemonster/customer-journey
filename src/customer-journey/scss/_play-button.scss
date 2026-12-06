@@ -1,3 +1,5 @@
+@use "variables";
+
 // play button that hovers over media on desktop
 .customer-journey__play-button {
 	// disable if interactivity is not setup
@@ -22,6 +24,8 @@
 
 	z-index: 5;
 
+	cursor: pointer;
+
 	svg {
 		position: absolute;
 		top: 50%;
@@ -30,7 +34,6 @@
 	}
 
 	&.is-paused {
-
 		svg.pause {
 			visibility: hidden;
 		}
@@ -41,7 +44,6 @@
 	}
 
 	&:not(.is-paused) {
-
 		svg.pause {
 			visibility: visible;
 		}
@@ -58,9 +60,18 @@
 		text-align: center;
 	}
 
-	@media (min-width: 60rem) {
+	@media (min-width: variables.$viewport_min_width) {
 		top: unset;
-		bottom: calc(var(--cj-body-padding) + 1rem);
+		bottom: calc(1rem);
 		right: calc(var(--cj-body-padding) + 1rem);
+	}
+
+	@media (forced-colors: active) {
+		background-color: Canvas;
+
+		svg,
+		path {
+			fill: CanvasText;
+		}
 	}
 }
