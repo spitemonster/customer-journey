@@ -32,7 +32,7 @@ registerBlockType( metadata.name, {
 						label: 'Registration',
 						description:
 							'Screen out bonus abusers and fraudsters before they reach KYC.',
-						mediaUrl: 'hhttps://placehold.co/320x300',
+						mediaUrl: 'https://placehold.co/320x300',
 					},
 				},
 				{
@@ -41,7 +41,7 @@ registerBlockType( metadata.name, {
 						label: 'KYC',
 						description:
 							'Verify identity and screen for sanctions to stay compliant.',
-						mediaUrl: 'hhttps://placehold.co/320x300',
+						mediaUrl: 'https://placehold.co/320x300',
 					},
 				},
 				{
@@ -50,7 +50,7 @@ registerBlockType( metadata.name, {
 						label: 'Login',
 						description:
 							'Prevent account takeovers and unauthorized account changes.',
-						mediaUrl: 'hhttps://placehold.co/320x300',
+						mediaUrl: 'https://placehold.co/320x300',
 					},
 				},
 				{
@@ -59,7 +59,7 @@ registerBlockType( metadata.name, {
 						label: 'Deposit',
 						description:
 							'Flag suspicious payment methods and stolen cards at every deposit.',
-						mediaUrl: 'hhttps://placehold.co/320x300',
+						mediaUrl: 'https://placehold.co/320x300',
 					},
 				},
 				{
@@ -68,7 +68,7 @@ registerBlockType( metadata.name, {
 						label: 'Withdrawal',
 						description:
 							'Intercept fraudulent withdrawals and money laundering before payout.',
-						mediaUrl: 'hhttps://placehold.co/320x300',
+						mediaUrl: 'https://placehold.co/320x300',
 					},
 				},
 			],
