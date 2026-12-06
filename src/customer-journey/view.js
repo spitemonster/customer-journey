@@ -26,13 +26,9 @@ const { state } = store( 'seon/customer-journey', {
 			return context.index > context.activeStage;
 		},
 
-		// only the active stage reads its description on focus
-		get describedBy() {
-			return state.isActive ? getContext().descriptionId : null;
-		},
-
-		get videoHidden() {
-			return getContext().enhanced ? 'true' : null;
+		get shouldHold() {
+			const context = getContext();
+			return context.hoveredStage === context.activeStage;
 		},
 
 		get isAdvancing() {
@@ -41,7 +37,8 @@ const { state } = store( 'seon/customer-journey', {
 				context.totalStages > 1 &&
 				context.inView &&
 				! context.paused &&
-				! context.focus
+				! context.focus &&
+				! context.shouldHold
 			);
 		},
 
@@ -61,7 +58,6 @@ const { state } = store( 'seon/customer-journey', {
 			context.activeStage = context.index;
 			context.hoveredStage = null;
 			context.elapsed = 0;
-			context.paused = true;
 		},
 		hover( event ) {
 			if ( event.pointerType !== 'mouse' ) {
@@ -199,12 +195,12 @@ const { state } = store( 'seon/customer-journey', {
 			}
 
 			if ( shouldPlay ) {
+				video.currentTime = 0;
 				video.play().catch( () => {} ); // discard errors
 			} else {
 				video.pause();
 				// rewind when step closes
 				if ( ! state.isActive ) {
-					video.currentTime = 0;
 				}
 			}
 		},

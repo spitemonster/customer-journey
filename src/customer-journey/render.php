@@ -108,13 +108,6 @@ wp_interactivity_state(
 			$context = wp_interactivity_get_context();
 			return $context['activeStage'] > $context['index'];
 		},
-		'describedBy'    => function () {
-			$context = wp_interactivity_get_context();
-			return $context['index'] === $context['activeStage'] ? $context['descriptionId'] : null;
-		},
-		'videoHidden'    => function () {
-			return null;
-		},
 	)
 );
 ?>
@@ -232,9 +225,9 @@ wp_interactivity_state(
 						id="<?php echo esc_attr( $stage_id . '-toggle' ); ?>"
 						class="customer-journey-tab__toggle"
 						aria-controls="<?php echo esc_attr( $stage_id . '-content' ); ?>"
-						data-wp-on--click="actions.select"
+
 						data-wp-bind--aria-expanded="state.isActive"
-						data-wp-bind--aria-describedby="state.describedBy"
+						data-wp-on--click="actions.select"
 						data-wp-on--pointerenter="actions.hover"
 						data-wp-on--pointerleave="actions.hover"
 						data-stage-index="<?php echo esc_attr( $idx ); ?>"
@@ -289,7 +282,6 @@ wp_interactivity_state(
 										loop
 										playsinline
 										data-wp-bind--controls="!context.enhanced"
-										data-wp-bind--aria-hidden="state.videoHidden"
 										tabindex="-1"
 										<?php if ( ! empty( $media_description ) ) : ?>
 											aria-label="<?php echo esc_attr( $media_description ); ?>"
