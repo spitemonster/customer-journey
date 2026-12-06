@@ -14,7 +14,7 @@ run `npm install` and `composer install` in the plugin directory to get packages
 
 ## AI Use
 
-I utilized Claude Code for rubber ducking (I was a little rusty with the Interactivity API), learning, reviewing and limited example code generation, specifically regarding keyboard handling, animations and test. No styles were generated.
+I utilized Claude Code for rubber ducking (I was a little rusty with the Interactivity API), learning, reviewing and limited example code generation, specifically regarding keyboard handling, animations, editor tweaks and tests. No styles were generated.
 
 ## Notes
 
@@ -29,7 +29,7 @@ I utilized Claude Code for rubber ducking (I was a little rusty with the Interac
 
 ## Accessibility
 
-I modeled this on the aria accordion pattern. That made the most sense to me in terms of accessible markup, placing the video inside the content of the tab and positioning it to the side with styles when it's enhanced. Users are able to tab or arrow between stages but, following pattern, they must hit `Space` or `Enter` to activate the step.
+I modeled this on the aria accordion pattern. When I consider this kind of thing, the kind of "thing" to model, I typically try and think about it in its simplest form, without styles or scripts, and what that would look like and that guides my decision-making. To me this was a list of figures, a list of blocks that contain some media and a description, so that model is what I applied when researching the right pattern.
 
 Tested using:
 
@@ -73,13 +73,17 @@ Testing in Chrome and Firefox display no CLS on load when adding this block to a
 
 One area I fell short of the specifics of the brief was animation of layout properties. In the brief, only animating opacity or scale is suggested. However, my experiments with sizing via scale did not have the results I'd have preferred. After testing I determined that visible reflows only occur when there is an abundance of content; I felt this was a reasonable compromise.
 
-#### Interactivity API
+### Interactivity API
 
 This kind of block is a prime use case for the Interactivity API: many components depending on shared state that I would have otherwise had to manually maintain. I don't _love_ the boilerplate it requires with all of the data attributes but I think writing a script to manage state and keyboard navigation would have taken a lot longer to get right, despite it all.
 
 ## Next Steps
 
 Heading into production, I would want to get it merged into a staging environment and into a real context and ensure it performs in a live environment and used by people who did not build it.
+
+## Handling Block Deprecations
+
+Per the brief, I'd like to just include a note about handling block deprecations. If we ended up in a situation where we had a broken block across hundreds of pages, I'd first attempt to pull the previous block format from git and store it as a deprecation on the block which should, theoretically, resolve any actively broken blocks. After which, depending on how desperate the situation is, I'd investigate querying the database and parsing and replacing block content, but that would probably be overkill if we can keep old markup working.
 
 ## What I'd have done differently
 
