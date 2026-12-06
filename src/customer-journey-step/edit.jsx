@@ -153,7 +153,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						<TextControl
 							value={ mediaAlt }
 							label={ __( 'Media Alt Text', 'seon' ) }
-							help="Leave empty to use the selected media's alt or short description field."
+							help={ __(
+								"Leave empty to use the selected media's alt or short description field.",
+								'seon'
+							) }
 							onChange={ ( alt ) =>
 								setAttributes( { mediaAlt: alt } )
 							}
