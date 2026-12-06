@@ -36,8 +36,7 @@
 		"@wordpress/e2e-test-utils-playwright": "^3.4.0",
 		"@wordpress/env": "^12.3.0",
 		"@wordpress/scripts": "^37.3.0",
-		"globals": "^16.5.0",
-		"wp-env": "^0.0.1-security"
+		"globals": "^16.5.0"
 	},
 	"prettier": "@wordpress/prettier-config"
 }
