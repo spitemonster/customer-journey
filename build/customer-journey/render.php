@@ -43,7 +43,7 @@ $heading_level = $attributes['headingLevel'] ?? 2;
 $heading_level = max( 2, min( 4, absint( $heading_level ) ) ); // Clamp heading level.
 
 $autoplay          = (bool) ( $attributes['autoplay'] ?? true );
-$autoplay_interval = ! empty( $attributes['autoplayInterval'] ) ? $attributes['autoplayInterval'] : 3;
+$autoplay_interval = ! empty( $attributes['autoplayInterval'] ) ? $attributes['autoplayInterval'] : 5;
 
 $has_video = false;
 
@@ -112,9 +112,6 @@ wp_interactivity_state(
 			$context = wp_interactivity_get_context();
 			return $context['index'] === $context['activeStage'] ? $context['descriptionId'] : null;
 		},
-		'videoTabIndex'  => function () {
-			return null;
-		},
 		'videoHidden'    => function () {
 			return null;
 		},
@@ -166,7 +163,7 @@ wp_interactivity_state(
 				$media_id   = absint( $stage_attributes['mediaId'] ?? 0 );
 				$media_type = '';
 
-				$media_alt = $stage_attributes['mediaAlt'];
+				$media_alt = $stage_attributes['mediaAlt'] ?? '';
 
 				if ( $media_id ) {
 					$mime = (string) get_post_mime_type( $media_id );
@@ -184,8 +181,6 @@ wp_interactivity_state(
 					data-wp-class--is-upcoming="state.isUpcoming"
 					data-wp-class--is-active="state.isActive"
 					data-wp-class--is-completed="state.isCompleted"
-					data-wp-on--pointerenter="actions.hover"
-					data-wp-on--pointerleave="actions.hover"
 					<?php
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core.
 					echo wp_interactivity_data_wp_context(
@@ -205,6 +200,8 @@ wp_interactivity_state(
 						data-wp-on--click="actions.select"
 						data-wp-bind--aria-expanded="state.isActive"
 						data-wp-bind--aria-describedby="state.describedBy"
+						data-wp-on--pointerenter="actions.hover"
+						data-wp-on--pointerleave="actions.hover"
 						data-stage-index="<?php echo esc_attr( $idx ); ?>"
 						>
 
