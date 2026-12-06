@@ -80,7 +80,10 @@ This kind of block is a prime use case for the Interactivity API: many component
 
 ## Next Steps
 
-Heading into production, I would want to get it merged into a staging environment and into a real context and ensure it performs in a live environment and used by people who did not build it. I also have a couple of open items that could use some feedback if this were about to go into production, namely the lack of posters for the videos causes prefers reduced motion visitors not to see anything in the right column after the first tab.
+Heading into production, I would want to get it merged into a staging environment and into a real context and ensure it performs in a live environment and used by people who did not build it. I also have a couple of open items that could use some feedback if this were about to go into production:
+
+- Address posters for video media. Without a poster, reduced motion visitors will not see anything unless they push the play button. I have solutions in mind but I triaged this.
+- Modify the media editing experience for the stages so the image can be clicked. As it stands the user can edit media from a toolbar button and the sidebar, but it would be nice to have the media area clickable as well. Again, solutions in mind but triage.
 
 ## Handling Block Deprecations
 
