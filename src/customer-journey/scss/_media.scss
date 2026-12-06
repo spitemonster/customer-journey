@@ -3,13 +3,16 @@
 .customer-journey-tab__media {
 	position: relative;
 
-	display: block;
-	aspect-ratio: var(--cj-media-ratio);
+	display: none;
 	width: 100%;
 	height: auto;
+	aspect-ratio: var(--cj-media-ratio);
 
 	border-radius: 1rem;
 	overflow: clip;
+
+	opacity: 0;
+	transition: opacity var(--cj-global-transition);
 
 	img,
 	video {
@@ -32,10 +35,16 @@
 
 			max-width: var(--cj-media-width);
 
-			&:not(.is-active .customer-journey-tab__media) {
-				display: none;
+			&:is(.is-active .customer-journey-tab__media) {
+				opacity: 1;
+				display: block;
+
+				@starting-style {
+					opacity: 0;
+				}
 			}
 		}
+
 		@media (scripting: none) {
 			margin-block-start: calc(var(--cj-marker-lg) * -1);
 		}
