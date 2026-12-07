@@ -1,6 +1,4 @@
 .customer-journey-tab__marker {
-	--cj-marker-size: var(--cj-marker-sm, 1rem);
-
 	position: absolute;
 	top: calc(var(--cj-marker-lg) / 2);
 	left: calc(var(--cj-marker-lg) / 2);
@@ -33,7 +31,6 @@
 	}
 
 	&:is(.is-active .customer-journey-tab__marker) {
-		--cj-marker-size: var(--cj-marker-lg);
 		--cj-marker-border-color: var(--cj-accent);
 
 		&::before {
@@ -44,6 +41,15 @@
 		&::after {
 			background: var(--cj-accent);
 		}
+	}
+
+	// progress animation, its animationend bubbles up to advance the steps
+	&:is(.is-enhanced .is-active .customer-journey-tab__marker)::before {
+		animation: cj-progress var(--cj-interval, 5s) linear forwards paused;
+	}
+
+	&:is(.is-advancing .is-active .customer-journey-tab__marker)::before {
+		animation-play-state: running;
 	}
 
 	&:is(.is-completed .customer-journey-tab__marker) {

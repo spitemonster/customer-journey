@@ -4,13 +4,22 @@
 
 @property --cj-progress {
 	syntax: "<number>";
-	inherits: true;
+	inherits: false;
 	initial-value: 0;
 }
 
+// drives the ring and advances the steps, runs on the marker ring
 @keyframes cj-progress {
 	to {
 		--cj-progress: 1;
+	}
+}
+
+// fills the line, runs on the tab's ::before
+// kept off the tab itself: animating on the grid container breaks its layout in safari
+@keyframes cj-line {
+	to {
+		background-size: 100% 100%;
 	}
 }
 

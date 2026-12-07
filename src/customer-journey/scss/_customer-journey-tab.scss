@@ -4,6 +4,7 @@
 
 .customer-journey-tab {
 	--cj-step-padding: 0px;
+	--cj-marker-size: var(--cj-marker-sm, 1rem);
 
 	display: grid;
 	grid-template-columns: var(--cj-marker-lg) minmax(0, 1fr);
@@ -37,23 +38,25 @@
 	}
 
 	&.is-active {
+		--cj-marker-size: var(--cj-marker-lg);
 		outline-color: var(--cj-accent) !important;
 
 		&::before {
-			background: linear-gradient(
-				var(--cj-accent) calc(var(--cj-progress, 0) * 100%),
-				var(--cj-border-light) calc(var(--cj-progress, 0) * 100%)
-			);
+			background:
+				linear-gradient(var(--cj-accent), var(--cj-accent)) top / 100% 0%
+					no-repeat,
+				var(--cj-border-light);
 			margin-block-end: calc(
 				-1 * (var(--cj-step-padding) + var(--cj-marker-lg) / 2)
 			);
 		}
 
-		&:is(.is-enhanced .customer-journey-tab) {
-			animation: cj-progress var(--cj-interval, 5s) linear forwards paused;
+		// timed to match the marker ring's cj-progress, which advances the steps
+		&:is(.is-enhanced .customer-journey-tab)::before {
+			animation: cj-line var(--cj-interval, 5s) linear forwards paused;
 		}
 
-		&:is(.is-advancing .customer-journey-tab) {
+		&:is(.is-advancing .customer-journey-tab)::before {
 			animation-play-state: running;
 		}
 	}

@@ -285,7 +285,7 @@ wp_interactivity_state(
 										<?php if ( ! empty( $media_description ) ) : ?>
 											aria-label="<?php echo esc_attr( $media_description ); ?>"
 										<?php endif; ?>
-										preload="<?php echo 0 === $idx ? 'metadata' : 'none'; ?>"
+										preload="<?php echo 0 === $idx ? 'auto' : 'none'; ?>"
 									></video>
 								<?php endif; ?>
 							</div>
