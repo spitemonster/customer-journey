@@ -42,16 +42,13 @@
 		outline-color: var(--cj-accent) !important;
 
 		&::before {
-			background:
-				linear-gradient(var(--cj-accent), var(--cj-accent)) top / 100% 0%
-					no-repeat,
-				var(--cj-border-light);
+			background: linear-gradient(var(--cj-accent), var(--cj-accent))
+				top / 100% 0% no-repeat var(--cj-border-light);
 			margin-block-end: calc(
 				-1 * (var(--cj-step-padding) + var(--cj-marker-lg) / 2)
 			);
 		}
 
-		// timed to match the marker ring's cj-progress, which advances the steps
 		&:is(.is-enhanced .customer-journey-tab)::before {
 			animation: cj-line var(--cj-interval, 5s) linear forwards paused;
 		}
