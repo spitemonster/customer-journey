@@ -10,7 +10,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       seon
  *
- * @package Seon
+ * @package SEON
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

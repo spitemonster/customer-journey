@@ -2,7 +2,7 @@
 /**
  * Server-side render template for the Customer Journey block.
  *
- * @package Seon
+ * @package SEON
  *
  * @var array    $attributes Block attributes.
  * @var WP_Block $block      Block instance.
