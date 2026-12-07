@@ -40,7 +40,7 @@ export function getActiveStepProgress( page ) {
 		.locator( '.customer-journey-tab.is-active' )
 		.evaluate( ( el ) => {
 			const animation = el
-				.getAnimations()
+				.getAnimations( { subtree: true } )
 				.find( ( a ) => a.animationName === 'cj-progress' );
 			return animation?.playState;
 		} );
@@ -51,7 +51,7 @@ export async function finishStep( page ) {
 	await page
 		.locator( '.customer-journey-tab.is-active' )
 		.evaluate( ( el ) => {
-			el.getAnimations()
+			el.getAnimations( { subtree: true } )
 				.filter( ( a ) => a.animationName === 'cj-progress' )
 				.forEach( ( a ) => a.finish() );
 		} );
